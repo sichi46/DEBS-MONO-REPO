@@ -47,12 +47,19 @@ export interface PaymentRecord {
   method: string;
 }
 
+/** A payment as returned by GET /policies/:id (latest 5). */
+export interface PolicyPayment {
+  id: string;
+  amount: string | number;
+  status: PaymentStatus;
+  method: PaymentMethod;
+  paidAt: string | null;
+  createdAt: string;
+}
+
 export interface PolicyDetails extends Policy {
   beneficiaries: Beneficiary[];
-  paymentFrequency: string;
-  paymentHistory: PaymentRecord[];
-  claims?: unknown[];
-  payments?: unknown[];
+  payments?: PolicyPayment[];
 }
 
 export interface CreatePolicyData {

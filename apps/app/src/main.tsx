@@ -1,12 +1,12 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-// Apply saved theme before first render to avoid flash
+// Dark mode is switched off for now: clear any saved preference.
 try {
-  if (localStorage.getItem("debs-theme") === "dark") {
-    document.documentElement.classList.add("dark");
-  }
-} catch (_e) {
+  document.documentElement.classList.remove("dark");
+  localStorage.removeItem("debs-theme");
+  localStorage.removeItem("theme");
+} catch {
   // localStorage unavailable
 }
 import { BrowserRouter } from "react-router-dom";

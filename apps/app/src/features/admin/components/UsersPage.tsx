@@ -1,13 +1,5 @@
 import { useState } from "react";
-import {
-  Users,
-  CheckCircle,
-  Clock,
-  UserPlus,
-  MoreHorizontal,
-  Loader2,
-} from "lucide-react";
-import { toast } from "sonner";
+import { Users, CheckCircle, Clock, UserPlus, Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { IconChip } from "@/components/ui/icon-chip";
@@ -24,10 +16,8 @@ import { useAdminUsers } from "../hooks/useAdmin";
 type UserStatus = "active" | "inactive" | "suspended" | "pending";
 type UserRole = "admin" | "agent" | "user";
 
-function getAvatarGradient(role: UserRole): string {
-  if (role === "admin") return "linear-gradient(140deg,#2D6BD4,#0D3C85)";
-  if (role === "agent") return "linear-gradient(140deg,#E7A24A,#B9701B)";
-  return "linear-gradient(140deg,#34B978,#157A45)";
+function getAvatarGradient(_role: UserRole): string {
+  return "#0B1F3A";
 }
 
 function getInitials(name: string): string {
@@ -247,24 +237,12 @@ export function UsersPage() {
                                   year: "2-digit",
                                 },
                               )
-                            : (user.joinedAt ?? "—")}
+                            : (user.joinedAt ?? "Not set")}
                         </TableCell>
 
                         {/* Status */}
                         <TableCell>
                           <StatusBadge status={status} />
-                        </TableCell>
-
-                        {/* Actions */}
-                        <TableCell>
-                          <button
-                            className="w-[34px] h-[34px] border border-border rounded-lg flex items-center justify-center hover:bg-muted transition-colors"
-                            onClick={() =>
-                              toast.info(`Actions for ${user.name}`)
-                            }
-                          >
-                            <MoreHorizontal className="h-4 w-4 text-muted-foreground" />
-                          </button>
                         </TableCell>
                       </TableRow>
                     );

@@ -1,9 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useRecoilValue } from "recoil";
 import {
-  Sun,
-  Moon,
-  Bell,
   Search,
   LayoutDashboard,
   Shield,
@@ -13,61 +10,35 @@ import {
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { userAtom } from "@/features/auth";
-import { Button } from "@/components/ui/button";
 import { usePolicies } from "@/features/policies";
-import { useClaims } from "@/features/claims";
 
 const pageTitles: Record<string, string> = {
   "/dashboard": "Dashboard",
-  "/dashboard/policies": "My Policies",
+  "/dashboard/policies": "My policies",
   "/dashboard/claims": "Claims",
   "/dashboard/payments": "Payments",
-  "/dashboard/browse": "Browse Policies",
   "/dashboard/settings": "Settings",
 };
 
 const NAV_SHORTCUTS = [
   { label: "Dashboard", path: "/dashboard", Icon: LayoutDashboard },
-  { label: "My Policies", path: "/dashboard/policies", Icon: Shield },
+  { label: "My policies", path: "/dashboard/policies", Icon: Shield },
   { label: "Claims", path: "/dashboard/claims", Icon: FileText },
   { label: "Payments", path: "/dashboard/payments", Icon: CreditCard },
 ];
-
-function useDarkMode() {
-  const [dark, setDark] = useState(() =>
-    document.documentElement.classList.contains("dark"),
-  );
-  const toggle = () => {
-    const next = !dark;
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
-    setDark(next);
-  };
-  useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved === "dark") {
-      document.documentElement.classList.add("dark");
-      setDark(true);
-    }
-  }, []);
-  return { dark, toggle };
-}
 
 export function DashboardHeader() {
   const location = useLocation();
   const navigate = useNavigate();
   const user = useRecoilValue(userAtom);
-  const { dark, toggle } = useDarkMode();
 
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { data: policiesData } = usePolicies();
-  const { data: claimsData } = useClaims();
 
   const policies = Array.isArray(policiesData) ? policiesData : [];
-  const claims = claimsData?.claims ?? [];
 
   const q = query.toLowerCase().trim();
 
@@ -86,22 +57,7 @@ export function DashboardHeader() {
           .slice(0, 3)
       : [];
 
-  const matchedClaims =
-    q.length >= 2
-      ? claims
-          .filter(
-            (c) =>
-              c.claimId.toLowerCase().includes(q) ||
-              c.claimType.toLowerCase().includes(q) ||
-              c.policyNumber.toLowerCase().includes(q),
-          )
-          .slice(0, 3)
-      : [];
-
-  const hasResults =
-    matchedPages.length > 0 ||
-    matchedPolicies.length > 0 ||
-    matchedClaims.length > 0;
+  const hasResults = matchedPages.length > 0 || matchedPolicies.length > 0;
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -125,14 +81,12 @@ export function DashboardHeader() {
   const getPageTitle = () => {
     if (pageTitles[location.pathname]) return pageTitles[location.pathname];
     if (location.pathname.startsWith("/dashboard/policies/"))
-      return "Policy Details";
-    if (location.pathname.startsWith("/dashboard/claims/"))
-      return "Claim Details";
+      return "Policy details";
     return "Dashboard";
   };
 
   return (
-    <header className="hidden lg:flex h-14 items-center justify-between border-b border-border bg-card/80 backdrop-blur-sm px-6 gap-4">
+    <header className="hidden lg:flex h-14 items-center justify-between border-b border-border bg-card px-6 gap-4">
       <h1 className="text-base font-semibold text-foreground shrink-0">
         {getPageTitle()}
       </h1>
@@ -207,7 +161,7 @@ export function DashboardHeader() {
                   <button
                     key={policy.id}
                     onClick={() =>
-                      handleSelect(`/dashboard/policies/${policy.policyNumber}`)
+                      handleSelect(`/dashboard/policies/${policy.id}`)
                     }
                     className="w-full flex items-center gap-3 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors text-left"
                   >
@@ -218,29 +172,6 @@ export function DashboardHeader() {
                         {policy.policyType.name}
                       </span>
                     )}
-                  </button>
-                ))}
-              </>
-            )}
-
-            {matchedClaims.length > 0 && (
-              <>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground px-4 pt-2 pb-1">
-                  Claims
-                </p>
-                {matchedClaims.map((claim) => (
-                  <button
-                    key={claim.claimId}
-                    onClick={() =>
-                      handleSelect(`/dashboard/claims/${claim.claimId}`)
-                    }
-                    className="w-full flex items-center gap-3 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors text-left"
-                  >
-                    <FileText className="h-4 w-4 text-muted-foreground shrink-0" />
-                    <span className="font-medium">{claim.claimId}</span>
-                    <span className="text-muted-foreground text-xs">
-                      {claim.claimType}
-                    </span>
                   </button>
                 ))}
               </>
@@ -261,25 +192,7 @@ export function DashboardHeader() {
 
       {/* Actions */}
       <div className="flex items-center gap-1">
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8"
-          onClick={toggle}
-          aria-label="Toggle theme"
-        >
-          {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 relative"
-          aria-label="Notifications"
-        >
-          <Bell className="h-4 w-4" />
-          <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-brand-accent" />
-        </Button>
-        <div className="ml-2 h-7 w-7 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-xs font-bold">
+        <div className="h-7 w-7 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-xs font-bold">
           {(user?.name ?? "U")
             .split(" ")
             .map((n) => n[0])

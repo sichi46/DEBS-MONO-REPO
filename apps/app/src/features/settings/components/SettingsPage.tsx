@@ -1,24 +1,12 @@
-import { useState } from "react";
-import { useDarkMode } from "@/hooks/useDarkMode";
-import { useRecoilState } from "recoil";
+import { useState, type FormEvent } from "react";
+import { useRecoilState, useSetRecoilState } from "recoil";
 import { useNavigate } from "react-router-dom";
-import { toast } from "sonner";
-import {
-  User,
-  UserCircle,
-  Users,
-  Wallet,
-  Moon,
-  Bell,
-  Fingerprint,
-  ChevronRight,
-  LogOut,
-  ShieldCheck,
-} from "lucide-react";
-
+import toast from "react-hot-toast";
+import { KeyRound, LogOut, UserCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { IconChip } from "@/components/ui/icon-chip";
-
+import { PageHeader } from "@/components/common/PageHeader";
+import { formatDate } from "@/lib/format";
+import { authApi } from "@/features/auth/api";
 import {
   userAtom,
   accessTokenAtom,
@@ -26,99 +14,125 @@ import {
   isAuthenticatedAtom,
 } from "@/features/auth/state/atoms";
 
-// ---------- WToggle ----------
-function WToggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
+const input =
+  "w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary disabled:bg-muted/50 disabled:text-muted-foreground";
+
+function Field({
+  label,
+  children,
+  hint,
+}: {
+  label: string;
+  children: React.ReactNode;
+  hint?: string;
+}) {
   return (
-    <button
-      type="button"
-      onClick={onToggle}
-      className={`relative w-12 h-7 rounded-full transition-colors shrink-0 ${
-        on ? "bg-primary" : "bg-border"
-      }`}
-    >
-      <span
-        className={`absolute top-[3px] w-[22px] h-[22px] rounded-full bg-white shadow transition-all ${
-          on ? "left-[23px]" : "left-[3px]"
-        }`}
-      />
-    </button>
+    <label className="block">
+      <span className="block text-sm font-medium text-foreground mb-1.5">
+        {label}
+      </span>
+      {children}
+      {hint && (
+        <span className="block text-xs text-muted-foreground mt-1">{hint}</span>
+      )}
+    </label>
   );
 }
 
-// ---------- helpers ----------
-function getInitials(name: string | undefined | null): string {
-  if (!name) return "U";
-  return name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
-}
-
-function memberSince(createdAt: string | undefined | null): string {
-  if (!createdAt) return "Oct 2024";
-  const d = new Date(createdAt);
-  return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
-}
-
-// ---------- Panel wrapper ----------
-function Panel({
-  icon,
+function Section({
+  icon: Icon,
   title,
   children,
 }: {
-  icon?: React.ReactNode;
+  icon: typeof UserCircle;
   title: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-card border border-border rounded-2xl p-[22px]">
-      <div className="flex items-center gap-2 mb-4">
-        {icon}
-        <span className="font-semibold text-[15px]">{title}</span>
+    <section className="rounded-xl border border-border bg-card">
+      <div className="flex items-center gap-2 px-5 py-4 border-b border-border">
+        <Icon className="h-4 w-4 text-primary" />
+        <h2 className="font-semibold text-foreground">{title}</h2>
       </div>
-      {children}
-    </div>
+      <div className="p-5">{children}</div>
+    </section>
   );
 }
 
-// ---------- SettingsRow ----------
-function SettingsRow({
-  icon,
-  label,
-  sub,
-  right,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  sub: string;
-  right: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-center gap-3 border-b border-border last:border-0 py-3.5">
-      {icon}
-      <div className="flex-1 min-w-0">
-        <p className="font-semibold text-[14px] leading-snug">{label}</p>
-        <p className="text-[13px] text-muted-foreground">{sub}</p>
-      </div>
-      <div className="shrink-0">{right}</div>
-    </div>
-  );
+function passwordProblem(pw: string): string | null {
+  if (pw.length < 8) return "Use at least 8 characters.";
+  if (!/[A-Z]/.test(pw)) return "Include at least one capital letter.";
+  if (!/[a-z]/.test(pw)) return "Include at least one lowercase letter.";
+  if (!/[0-9]/.test(pw)) return "Include at least one number.";
+  return null;
 }
 
 export function SettingsPage() {
   const [user, setUser] = useRecoilState(userAtom);
-  const [, setAccessToken] = useRecoilState(accessTokenAtom);
-  const [, setRefreshToken] = useRecoilState(refreshTokenAtom);
-  const [, setIsAuthenticated] = useRecoilState(isAuthenticatedAtom);
+  const setAccessToken = useSetRecoilState(accessTokenAtom);
+  const setRefreshToken = useSetRecoilState(refreshTokenAtom);
+  const setIsAuthenticated = useSetRecoilState(isAuthenticatedAtom);
   const navigate = useNavigate();
 
-  const [darkMode, setDarkMode] = useDarkMode();
-  const [notifications, setNotifications] = useState(true);
-  const [biometric, setBiometric] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [savingPassword, setSavingPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState("");
 
-  const handleLogout = () => {
+  async function saveProfile(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const name = String(f.get("name") ?? "").trim();
+    if (name.length < 2) {
+      toast.error("Please enter your full name.");
+      return;
+    }
+    setSavingProfile(true);
+    try {
+      const res = await authApi.updateProfile({
+        name,
+        phone: String(f.get("phone") ?? "").trim(),
+        address: String(f.get("address") ?? "").trim(),
+      });
+      if (res.data?.user) setUser(res.data.user);
+      toast.success("Your details have been saved.");
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "We couldn't save your details.",
+      );
+    } finally {
+      setSavingProfile(false);
+    }
+  }
+
+  async function changePassword(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const current = String(f.get("currentPassword") ?? "");
+    const next = String(f.get("newPassword") ?? "");
+    const confirm = String(f.get("confirmPassword") ?? "");
+    const problem = passwordProblem(next);
+    if (problem) return setPasswordError(problem);
+    if (next !== confirm)
+      return setPasswordError("The new passwords don't match.");
+    setPasswordError("");
+    setSavingPassword(true);
+    try {
+      await authApi.changePassword(current, next);
+      form.reset();
+      toast.success("Your password has been changed.");
+    } catch (err) {
+      setPasswordError(
+        err instanceof Error
+          ? err.message
+          : "We couldn't change your password.",
+      );
+    } finally {
+      setSavingPassword(false);
+    }
+  }
+
+  function logOut() {
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
     setUser(null);
@@ -126,146 +140,129 @@ export function SettingsPage() {
     setRefreshToken(null);
     setIsAuthenticated(false);
     navigate("/login");
-  };
+  }
 
   return (
-    <div
-      className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-[18px] items-start"
-      data-testid="settings-page"
-    >
-      {/* LEFT COLUMN */}
-      <div className="grid gap-[18px]">
-        {/* Account Panel */}
-        <Panel
-          icon={<IconChip icon={User} tone="primary" size="sm" />}
-          title="Account"
-        >
-          <SettingsRow
-            icon={<IconChip icon={UserCircle} tone="primary" size="sm" />}
-            label="Personal details"
-            sub="Name, phone, address"
-            right={
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => toast.info("Edit profile coming soon")}
-              >
-                Edit
+    <div className="max-w-3xl" data-testid="settings-page">
+      <PageHeader
+        title="Settings"
+        description={
+          user?.createdAt
+            ? `Member since ${formatDate(user.createdAt)}`
+            : undefined
+        }
+      />
+
+      <div className="grid gap-6">
+        <Section icon={UserCircle} title="Your details">
+          <form
+            onSubmit={saveProfile}
+            className="grid gap-4 sm:grid-cols-2"
+            key={user?.id}
+          >
+            <Field label="Full name">
+              <input
+                name="name"
+                defaultValue={user?.name ?? ""}
+                className={input}
+                autoComplete="name"
+                required
+              />
+            </Field>
+            <Field
+              label="Email"
+              hint="Contact the DEBS team to change your email."
+            >
+              <input
+                value={user?.email ?? ""}
+                disabled
+                className={input}
+                readOnly
+              />
+            </Field>
+            <Field label="Phone">
+              <input
+                name="phone"
+                type="tel"
+                defaultValue={user?.phone ?? ""}
+                className={input}
+                autoComplete="tel"
+                placeholder="+260 ..."
+              />
+            </Field>
+            <Field label="Address">
+              <input
+                name="address"
+                defaultValue={user?.address ?? ""}
+                className={input}
+                autoComplete="street-address"
+              />
+            </Field>
+            <div className="sm:col-span-2">
+              <Button type="submit" disabled={savingProfile}>
+                {savingProfile ? "Saving..." : "Save details"}
               </Button>
-            }
-          />
-          <SettingsRow
-            icon={<IconChip icon={Users} tone="success" size="sm" />}
-            label="Beneficiaries"
-            sub="4 people across policies"
-            right={<ChevronRight className="h-4 w-4 text-muted-foreground" />}
-          />
-          <SettingsRow
-            icon={<IconChip icon={Wallet} tone="info" size="sm" />}
-            label="Payment methods"
-            sub="Mobile Money · 1 card"
-            right={<ChevronRight className="h-4 w-4 text-muted-foreground" />}
-          />
-        </Panel>
+            </div>
+          </form>
+        </Section>
 
-        {/* Preferences Panel */}
-        <Panel
-          icon={<IconChip icon={ShieldCheck} tone="accent" size="sm" />}
-          title="Preferences"
-        >
-          <SettingsRow
-            icon={<IconChip icon={Moon} tone="accent" size="sm" />}
-            label="Dark mode"
-            sub={darkMode ? "On" : "Off"}
-            right={
-              <WToggle on={darkMode} onToggle={() => setDarkMode((v) => !v)} />
-            }
-          />
-          <SettingsRow
-            icon={<IconChip icon={Bell} tone="warning" size="sm" />}
-            label="Notifications"
-            sub="Premiums, claims and offers"
-            right={
-              <WToggle
-                on={notifications}
-                onToggle={() => setNotifications((v) => !v)}
+        <Section icon={KeyRound} title="Change password">
+          <form onSubmit={changePassword} className="grid gap-4 max-w-sm">
+            <Field label="Current password">
+              <input
+                name="currentPassword"
+                type="password"
+                className={input}
+                autoComplete="current-password"
+                required
               />
-            }
-          />
-          <SettingsRow
-            icon={<IconChip icon={Fingerprint} tone="primary" size="sm" />}
-            label="Biometric login"
-            sub="Face ID / fingerprint"
-            right={
-              <WToggle
-                on={biometric}
-                onToggle={() => setBiometric((v) => !v)}
+            </Field>
+            <Field
+              label="New password"
+              hint="At least 8 characters, with a capital letter, a lowercase letter and a number."
+            >
+              <input
+                name="newPassword"
+                type="password"
+                className={input}
+                autoComplete="new-password"
+                required
               />
-            }
-          />
-        </Panel>
-      </div>
+            </Field>
+            <Field label="Confirm new password">
+              <input
+                name="confirmPassword"
+                type="password"
+                className={input}
+                autoComplete="new-password"
+                required
+              />
+            </Field>
+            {passwordError && (
+              <p className="text-sm text-destructive" role="alert">
+                {passwordError}
+              </p>
+            )}
+            <div>
+              <Button type="submit" disabled={savingPassword}>
+                {savingPassword ? "Changing..." : "Change password"}
+              </Button>
+            </div>
+          </form>
+        </Section>
 
-      {/* RIGHT COLUMN */}
-      <div className="grid gap-[18px]">
-        {/* Profile Card */}
-        <div className="bg-card border border-border rounded-2xl p-[22px] text-center">
-          {/* Avatar */}
-          <div
-            className="mx-auto flex items-center justify-center rounded-full text-white font-extrabold text-[26px]"
-            style={{
-              width: 72,
-              height: 72,
-              background: "var(--color-primary)",
-            }}
-          >
-            {getInitials(user?.name)}
-          </div>
-          <p className="mt-3 font-extrabold text-[18px] leading-tight">
-            {user?.name ?? "—"}
+        <div className="flex items-center justify-between rounded-xl border border-border bg-card px-5 py-4">
+          <p className="text-sm text-muted-foreground">
+            Need help? Contact the DEBS team.
           </p>
-          <p className="mt-1 text-[13px] text-muted-foreground">
-            {user?.email ?? "—"}
-          </p>
-          {/* Member since badge */}
-          <span
-            className="inline-block mt-3 px-3 py-1 rounded-full text-[12px] font-semibold"
-            style={{
-              background: "var(--color-primary)/0.1",
-              color: "var(--color-primary)",
-              backgroundColor: "rgba(0,71,154,0.10)",
-            }}
+          <Button
+            variant="outline"
+            onClick={logOut}
+            className="text-destructive"
           >
-            Member since {memberSince(user?.createdAt)}
-          </span>
+            <LogOut className="h-4 w-4 mr-2" /> Log out
+          </Button>
         </div>
-
-        {/* Support Panel */}
-        <Panel
-          icon={<IconChip icon={ShieldCheck} tone="neutral" size="sm" />}
-          title="Support"
-        >
-          <div
-            className="flex items-center justify-between border-b border-border py-3.5 cursor-pointer"
-            onClick={() => toast.info("Help and support coming soon")}
-          >
-            <span className="text-[14px] font-medium">Help and support</span>
-            <ChevronRight className="h-4 w-4 text-muted-foreground" />
-          </div>
-          <div
-            className="flex items-center justify-between py-3.5 cursor-pointer"
-            onClick={() => toast.info("Privacy and terms coming soon")}
-          >
-            <span className="text-[14px] font-medium">Privacy and terms</span>
-            <ChevronRight className="h-4 w-4 text-muted-foreground" />
-          </div>
-        </Panel>
-
-        {/* Log out */}
-        <Button variant="destructive" className="w-full" onClick={handleLogout}>
-          <LogOut className="h-4 w-4 mr-2" />
-          Log out
-        </Button>
       </div>
     </div>
   );

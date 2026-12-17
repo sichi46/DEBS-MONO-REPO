@@ -6,7 +6,6 @@ import {
   FileText,
   ClipboardList,
   CreditCard,
-  Settings,
   LogOut,
   Shield,
 } from "lucide-react";
@@ -45,7 +44,6 @@ const navigationItems = [
   { name: "Policies", path: "/admin/policies", icon: FileText },
   { name: "Claims", path: "/admin/claims", icon: ClipboardList },
   { name: "Payments", path: "/admin/payments", icon: CreditCard },
-  { name: "Settings", path: "/admin/settings", icon: Settings },
 ];
 
 export function AdminMobileHeader() {
@@ -169,7 +167,7 @@ export function AdminMobileHeader() {
               className="w-full justify-start text-destructive hover:bg-destructive/10 hover:text-destructive"
             >
               <LogOut className="h-4 w-4 mr-2" />
-              Logout
+              Log out
             </Button>
           </div>
         </SheetContent>
@@ -178,12 +176,9 @@ export function AdminMobileHeader() {
       <AlertDialog open={showLogoutDialog} onOpenChange={setShowLogoutDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              Are you sure you want to logout?
-            </AlertDialogTitle>
+            <AlertDialogTitle>Log out of DEBS?</AlertDialogTitle>
             <AlertDialogDescription>
-              You will be redirected to the login page and will need to sign in
-              again to access the admin portal.
+              You'll need to sign in again to see the admin area.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -192,7 +187,7 @@ export function AdminMobileHeader() {
               onClick={handleLogout}
               className="bg-destructive text-white hover:bg-destructive/90"
             >
-              Logout
+              Log out
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

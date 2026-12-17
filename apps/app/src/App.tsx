@@ -18,9 +18,8 @@ import {
 // Dashboard Features
 import { DashboardOverview } from "./features/dashboard";
 import { PoliciesPage, PolicyDetailsPage } from "./features/policies";
-import { ClaimsPage, ClaimDetailsPage, NewClaimPage } from "./features/claims";
-import { BrowsePoliciesPage, PolicyInfoPage } from "./features/browse";
-import { PaymentsPage, MakePaymentPage } from "./features/payments";
+import { CreditCard, FileText } from "lucide-react";
+import { ComingSoon } from "./components/common/ComingSoon";
 import { SettingsPage } from "./features/settings";
 
 // Admin imports
@@ -31,7 +30,6 @@ import {
   AdminPoliciesPage,
   AdminClaimsPage,
   PaymentsOverviewPage,
-  AdminSettingsPage,
 } from "./features/admin";
 
 function App() {
@@ -82,17 +80,43 @@ function App() {
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<DashboardOverview />} />
             <Route path="policies" element={<PoliciesPage />} />
+            <Route path="policies/:policyId" element={<PolicyDetailsPage />} />
+            {/* Claims and payments are paused until the backend is live. */}
             <Route
-              path="policies/:policyNumber"
-              element={<PolicyDetailsPage />}
+              path="claims"
+              element={
+                <ComingSoon
+                  title="Claims"
+                  icon={FileText}
+                  heading="Online claims are coming soon"
+                  body="You can't make a claim in the app yet. Please contact the DEBS team to make a claim, and we'll guide you through it."
+                />
+              }
             />
-            <Route path="claims" element={<ClaimsPage />} />
-            <Route path="claims/new" element={<NewClaimPage />} />
-            <Route path="claims/:claimId" element={<ClaimDetailsPage />} />
-            <Route path="browse" element={<BrowsePoliciesPage />} />
-            <Route path="browse/:policyId" element={<PolicyInfoPage />} />
-            <Route path="payments" element={<PaymentsPage />} />
-            <Route path="payments/pay" element={<MakePaymentPage />} />
+            <Route
+              path="claims/*"
+              element={<Navigate to="/dashboard/claims" replace />}
+            />
+            <Route
+              path="payments"
+              element={
+                <ComingSoon
+                  title="Payments"
+                  icon={CreditCard}
+                  heading="Online payments are coming soon"
+                  body="You can't pay premiums in the app yet. Please contact the DEBS team to pay a premium. Nothing is charged through the app."
+                />
+              }
+            />
+            <Route
+              path="payments/*"
+              element={<Navigate to="/dashboard/payments" replace />}
+            />
+            {/* Browse plans is hidden until the products are confirmed. */}
+            <Route
+              path="browse/*"
+              element={<Navigate to="/dashboard" replace />}
+            />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
         </Route>
@@ -105,7 +129,7 @@ function App() {
             <Route path="policies" element={<AdminPoliciesPage />} />
             <Route path="claims" element={<AdminClaimsPage />} />
             <Route path="payments" element={<PaymentsOverviewPage />} />
-            <Route path="settings" element={<AdminSettingsPage />} />
+            <Route path="settings" element={<Navigate to="/admin" replace />} />
           </Route>
         </Route>
       </Routes>

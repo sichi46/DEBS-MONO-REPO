@@ -35,18 +35,21 @@ vi.mock("../hooks/useAdmin", () => ({
   useAdminStats: vi.fn(),
   useMonthlyData: vi.fn(),
   usePolicyDistribution: vi.fn(),
+  useAdminClaims: vi.fn(),
 }));
 
 import {
   useAdminStats,
   useMonthlyData,
   usePolicyDistribution,
+  useAdminClaims,
 } from "../hooks/useAdmin";
 import { AnalyticsDashboard } from "../components/AnalyticsDashboard";
 
 const mockUseAdminStats = vi.mocked(useAdminStats);
 const mockUseMonthlyData = vi.mocked(useMonthlyData);
 const mockUsePolicyDistribution = vi.mocked(usePolicyDistribution);
+const mockUseAdminClaims = vi.mocked(useAdminClaims);
 
 const mockStats = {
   totalUsers: 150,
@@ -81,6 +84,22 @@ function setDefaultMocks(overrides?: {
     isLoading: overrides?.monthlyLoading ?? false,
   } as never);
 
+  mockUseAdminClaims.mockReturnValue({
+    data: {
+      claims: [
+        {
+          id: "c2",
+          claimId: "CLM-2024-0002",
+          userName: "Test User",
+          policyType: "Life",
+          claimAmount: "ZMW 5,000.00",
+          status: "Pending",
+          dateSubmitted: "Dec 1, 2026",
+        },
+      ],
+    },
+    isLoading: false,
+  } as never);
   mockUsePolicyDistribution.mockReturnValue({
     data:
       overrides?.policyDistribution !== undefined
@@ -121,7 +140,7 @@ describe("AnalyticsDashboard", () => {
     expect(screen.getByText("Revenue (MTD)")).toBeInTheDocument();
 
     // Check stat card values from mockStats
-    expect(screen.getAllByText("100").length).toBeGreaterThan(0); // totalPolicies (also in donut center)
+    expect(screen.getByText("100")).toBeInTheDocument(); // totalPolicies
     expect(screen.getByText("150")).toBeInTheDocument(); // totalUsers
     expect(screen.getByText("12")).toBeInTheDocument(); // pendingClaims
     expect(screen.getByText("ZMW 25,000")).toBeInTheDocument(); // monthlyRevenue
@@ -160,7 +179,7 @@ describe("AnalyticsDashboard", () => {
     renderWithRouter(<AnalyticsDashboard />);
     // V2 label
     expect(screen.getByText("Claims needing attention")).toBeInTheDocument();
-    // Pending/Under Review claims from mockAllClaims are always rendered
+    // Pending claims come from the real admin claims endpoint
     expect(screen.getByText(/CLM-2024-0002/)).toBeInTheDocument();
   });
 });
