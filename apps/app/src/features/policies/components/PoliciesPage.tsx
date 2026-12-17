@@ -43,7 +43,7 @@ export function PoliciesPage() {
     tab === "all" ? policies : policies.filter((p) => p.status === tab);
 
   return (
-    <div className="max-w-5xl" data-testid="policies-page">
+    <div data-testid="policies-page">
       <PageHeader
         title="My policies"
         description={
@@ -93,7 +93,7 @@ export function PoliciesPage() {
               title={`No ${tab === "ACTIVE" ? "active" : "pending"} policies`}
             />
           ) : (
-            <ul className="grid gap-3">
+            <ul className="grid gap-3 xl:grid-cols-2">
               {filtered.map((policy) => (
                 <li key={policy.id}>
                   <Link
