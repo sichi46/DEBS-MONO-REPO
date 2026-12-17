@@ -16,7 +16,7 @@
   "crons": [
     {
       "path": "/api/cron/lenco-reconcile",
-      "schedule": "*/15 * * * *"
+      "schedule": "0 2 * * *"
     }
   ]
 }
