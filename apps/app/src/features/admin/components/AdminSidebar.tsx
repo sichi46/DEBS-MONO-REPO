@@ -7,7 +7,6 @@ import {
   FileText,
   ClipboardList,
   CreditCard,
-  Settings,
   LogOut,
 } from "lucide-react";
 
@@ -49,7 +48,6 @@ const navigationItems = [
   { name: "Policies", path: "/admin/policies", icon: FileText },
   { name: "Claims", path: "/admin/claims", icon: ClipboardList },
   { name: "Payments", path: "/admin/payments", icon: CreditCard },
-  { name: "Settings", path: "/admin/settings", icon: Settings },
 ];
 
 export function AdminSidebar() {
@@ -171,11 +169,11 @@ export function AdminSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton
               onClick={() => setShowLogoutDialog(true)}
-              tooltip="Logout"
+              tooltip="Log out"
               className="text-destructive hover:bg-destructive/10 hover:text-destructive"
             >
               <LogOut className="h-5 w-5" />
-              <span>Logout</span>
+              <span>Log out</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -184,12 +182,9 @@ export function AdminSidebar() {
       <AlertDialog open={showLogoutDialog} onOpenChange={setShowLogoutDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              Are you sure you want to logout?
-            </AlertDialogTitle>
+            <AlertDialogTitle>Log out of DEBS?</AlertDialogTitle>
             <AlertDialogDescription>
-              You will be redirected to the login page and will need to sign in
-              again to access the admin portal.
+              You'll need to sign in again to see the admin area.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -198,7 +193,7 @@ export function AdminSidebar() {
               onClick={handleLogout}
               className="bg-destructive text-white hover:bg-destructive/90"
             >
-              Logout
+              Log out
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

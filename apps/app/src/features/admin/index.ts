@@ -10,7 +10,6 @@ export { UsersPage } from "./components/UsersPage";
 export { AdminPoliciesPage } from "./components/AdminPoliciesPage";
 export { AdminClaimsPage } from "./components/AdminClaimsPage";
 export { PaymentsOverviewPage } from "./components/PaymentsOverviewPage";
-export { AdminSettingsPage } from "./components/AdminSettingsPage";
 
 // API
 export { adminApi } from "./api";

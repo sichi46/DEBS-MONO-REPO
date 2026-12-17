@@ -19,11 +19,10 @@ interface IconChipProps {
 
 const toneClasses: Record<Tone, string> = {
   primary: "bg-primary/10 text-primary",
-  accent:
-    "bg-[color:var(--color-brand-accent-tint)] text-[color:var(--color-brand-accent)]",
-  success: "bg-success/10 text-success",
-  warning: "bg-warning/10 text-warning",
-  danger: "bg-destructive/10 text-destructive",
+  accent: "bg-primary/10 text-primary",
+  success: "bg-primary/10 text-primary",
+  warning: "bg-primary/10 text-primary",
+  danger: "bg-primary/10 text-primary",
   neutral: "bg-muted text-muted-foreground",
   info: "bg-primary/10 text-primary",
 };

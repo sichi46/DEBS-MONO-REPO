@@ -74,7 +74,7 @@ export function AdminPoliciesPage() {
         {/* Total Policies */}
         <div className="bg-card border border-border rounded-2xl p-[18px] flex justify-between items-start">
           <div className="flex flex-col gap-1">
-            <p className="text-sm text-muted-foreground">Total Policies</p>
+            <p className="text-sm text-muted-foreground">Total policies</p>
             <p
               className="text-3xl font-bold"
               style={{ fontFamily: "var(--font-serif)" }}
@@ -122,7 +122,7 @@ export function AdminPoliciesPage() {
         <div className="p-[22px] pb-0 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <IconChip icon={Shield} tone="primary" size="sm" />
-            <span className="font-semibold text-foreground">All Policies</span>
+            <span className="font-semibold text-foreground">All policies</span>
           </div>
         </div>
 

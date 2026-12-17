@@ -7,7 +7,7 @@ import {
   Check,
   Loader2,
 } from "lucide-react";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 
 import { Button } from "@/components/ui/button";
 import { IconChip } from "@/components/ui/icon-chip";
@@ -49,9 +49,8 @@ function derivePriority(amountStr: string): "high" | "medium" | "low" {
   return "low";
 }
 
-function getAvatarGradient(priority: "high" | "medium" | "low"): string {
-  if (priority === "high") return "linear-gradient(140deg,#E7A24A,#B9701B)";
-  return "linear-gradient(140deg,#2D6BD4,#0D3C85)";
+function getAvatarGradient(_priority: "high" | "medium" | "low"): string {
+  return "#0B1F3A";
 }
 
 function getInitials(name: string): string {
@@ -116,7 +115,7 @@ export function AdminClaimsPage() {
         <div className="bg-card border border-border rounded-2xl p-[18px] flex justify-between items-start">
           <div>
             <p className="text-[13px] text-muted-foreground font-medium mb-1">
-              Total Claims
+              Total claims
             </p>
             <p
               className="text-[28px] font-bold leading-none"
@@ -227,12 +226,6 @@ export function AdminClaimsPage() {
                         {/* Claim ID */}
                         <TableCell>
                           <div className="flex items-center gap-2">
-                            {priority === "high" && (
-                              <span
-                                className="h-2 w-2 rounded-full bg-destructive shrink-0"
-                                title="High priority"
-                              />
-                            )}
                             <span className="font-bold text-[13px]">
                               {claim.claimId}
                             </span>
@@ -282,7 +275,7 @@ export function AdminClaimsPage() {
                                   year: "2-digit",
                                 },
                               )
-                            : (claim.date ?? "—")}
+                            : (claim.date ?? "Not processed")}
                         </TableCell>
 
                         {/* Status */}
@@ -302,7 +295,10 @@ export function AdminClaimsPage() {
                                 size="sm"
                                 variant="destructive"
                                 onClick={() =>
-                                  handleClaimAction(claim.claimId, "REJECTED")
+                                  handleClaimAction(
+                                    claim.id ?? claim.claimId,
+                                    "REJECTED",
+                                  )
                                 }
                                 disabled={updateClaimStatus.isPending}
                               >
@@ -311,7 +307,10 @@ export function AdminClaimsPage() {
                               <Button
                                 size="sm"
                                 onClick={() =>
-                                  handleClaimAction(claim.claimId, "APPROVED")
+                                  handleClaimAction(
+                                    claim.id ?? claim.claimId,
+                                    "APPROVED",
+                                  )
                                 }
                                 disabled={updateClaimStatus.isPending}
                                 className="gap-1"

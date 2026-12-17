@@ -8,7 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useAdminPayments } from "../hooks/useAdmin";
+import { useAdminPayments, useAdminStats } from "../hooks/useAdmin";
 import { cn } from "@/lib/utils";
 
 function StatusDotBadge({ status }: { status: string }) {
@@ -47,6 +47,7 @@ function StatusDotBadge({ status }: { status: string }) {
 
 export function PaymentsOverviewPage() {
   const { data, isLoading } = useAdminPayments();
+  const { data: stats, isLoading: statsLoading } = useAdminStats();
 
   const payments = data?.payments || [];
   const total = data?.pagination?.total ?? payments.length;
@@ -60,14 +61,14 @@ export function PaymentsOverviewPage() {
         {/* Revenue YTD */}
         <div className="bg-card border border-border rounded-2xl p-[18px] flex justify-between items-start">
           <div className="flex flex-col gap-1">
-            <p className="text-sm text-muted-foreground">Revenue YTD</p>
+            <p className="text-sm text-muted-foreground">Premiums collected</p>
             <p
               className="text-3xl font-bold"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              ZMW 642k
+              {statsLoading ? "…" : (stats?.totalRevenue ?? "ZMW 0.00")}
             </p>
-            <p className="text-xs text-muted-foreground">year to date</p>
+            <p className="text-xs text-muted-foreground">all time</p>
           </div>
           <IconChip icon={TrendingUp} tone="success" size="md" />
         </div>
@@ -75,14 +76,14 @@ export function PaymentsOverviewPage() {
         {/* Payouts YTD */}
         <div className="bg-card border border-border rounded-2xl p-[18px] flex justify-between items-start">
           <div className="flex flex-col gap-1">
-            <p className="text-sm text-muted-foreground">Payouts YTD</p>
+            <p className="text-sm text-muted-foreground">Claims paid</p>
             <p
               className="text-3xl font-bold"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              ZMW 78k
+              {statsLoading ? "…" : (stats?.totalPayouts ?? "ZMW 0.00")}
             </p>
-            <p className="text-xs text-muted-foreground">claims paid out</p>
+            <p className="text-xs text-muted-foreground">all time</p>
           </div>
           <IconChip icon={CreditCard} tone="info" size="md" />
         </div>
@@ -109,7 +110,7 @@ export function PaymentsOverviewPage() {
           <div className="flex items-center gap-2">
             <IconChip icon={Receipt} tone="primary" size="sm" />
             <span className="font-semibold text-foreground">
-              Payment History
+              Payment history
             </span>
           </div>
         </div>

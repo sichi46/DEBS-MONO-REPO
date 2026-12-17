@@ -396,6 +396,7 @@ export const adminService = {
     };
 
     const formatted = claims.map((c) => ({
+      id: c.id,
       claimId: c.claimNumber,
       policyNumber: c.policy.policyNumber,
       policyType: c.policy.policyType.name,

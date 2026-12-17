@@ -9,9 +9,6 @@ import {
   CreditCard,
   Settings,
   LogOut,
-  Search as SearchIcon,
-  Sun,
-  Moon,
 } from "lucide-react";
 
 import {
@@ -41,10 +38,9 @@ import {
 
 const navigationItems = [
   { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-  { name: "My Policies", path: "/dashboard/policies", icon: Shield },
+  { name: "My policies", path: "/dashboard/policies", icon: Shield },
   { name: "Claims", path: "/dashboard/claims", icon: FileText },
   { name: "Payments", path: "/dashboard/payments", icon: CreditCard },
-  { name: "Browse Plans", path: "/dashboard/browse", icon: SearchIcon },
   { name: "Settings", path: "/dashboard/settings", icon: Settings },
 ];
 
@@ -58,15 +54,6 @@ export function MobileHeader() {
   const setIsAuthenticated = useSetRecoilState(isAuthenticatedAtom);
   const [open, setOpen] = useState(false);
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
-  const [dark, setDark] = useState(() =>
-    document.documentElement.classList.contains("dark"),
-  );
-  const toggleDark = () => {
-    const next = !dark;
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
-    setDark(next);
-  };
 
   // Generate user initials
   const getInitials = (name: string | undefined) => {
@@ -102,19 +89,13 @@ export function MobileHeader() {
         <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
           <Shield className="h-5 w-5 text-primary-foreground" />
         </div>
-        <span className="text-lg font-bold text-primary">Debs Insurance</span>
+        <span className="text-lg font-bold text-foreground">
+          Debs Insurance
+        </span>
       </div>
 
       {/* Right actions */}
       <div className="flex items-center gap-1">
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8"
-          onClick={toggleDark}
-        >
-          {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-        </Button>
         {/* Hamburger Menu */}
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
@@ -184,7 +165,7 @@ export function MobileHeader() {
                 className="w-full justify-start text-destructive hover:bg-destructive/10 hover:text-destructive"
               >
                 <LogOut className="h-5 w-5 mr-2" />
-                Logout
+                Log out
               </Button>
             </div>
           </SheetContent>
@@ -194,12 +175,9 @@ export function MobileHeader() {
       <AlertDialog open={showLogoutDialog} onOpenChange={setShowLogoutDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              Are you sure you want to logout?
-            </AlertDialogTitle>
+            <AlertDialogTitle>Log out of DEBS?</AlertDialogTitle>
             <AlertDialogDescription>
-              You will be redirected to the login page and will need to sign in
-              again to access your account.
+              You'll need to sign in again to see your policies and claims.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -208,7 +186,7 @@ export function MobileHeader() {
               onClick={handleLogout}
               className="bg-destructive text-white hover:bg-destructive/90"
             >
-              Logout
+              Log out
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
