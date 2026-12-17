@@ -320,19 +320,19 @@ export function LandingPage() {
       {/* ── Hero ── */}
       <section style={{ background: NAVY }} className="text-white">
         <div className="max-w-[1180px] mx-auto px-5 md:px-7 py-16 md:py-24 grid lg:grid-cols-2 gap-12 items-center">
-          <div className="animate-fade-up">
+          <div className="animate-fade-up text-center lg:text-left">
             <h1
               className="text-[clamp(36px,4.8vw,54px)] font-semibold leading-[1.08] mb-5"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               Insurance you can manage from your phone.
             </h1>
-            <p className="text-[17px] text-white/80 leading-relaxed max-w-[480px] mb-8">
+            <p className="text-[17px] text-white/80 leading-relaxed max-w-[480px] mb-8 mx-auto lg:mx-0">
               DEBS lets Zambian families buy cover, pay premiums with Mobile
               Money and make claims online. We&apos;re not open yet. Join the
               waitlist and we&apos;ll let you know when you can sign up.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
               <a
                 href="#waitlist"
                 className="inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3.5 font-bold text-white bg-[#0057B7] hover:bg-[#00489A] transition-colors"
@@ -444,19 +444,19 @@ export function LandingPage() {
         style={{ background: NAVY }}
       >
         <div className="max-w-[1180px] mx-auto px-5 md:px-7 grid lg:grid-cols-2 gap-10 items-center">
-          <div>
+          <div className="text-center lg:text-left">
             <h2
               className="text-[clamp(28px,3.4vw,38px)] font-semibold mb-4"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               Join the waitlist
             </h2>
-            <p className="text-[16.5px] text-white/80 leading-relaxed max-w-[460px]">
+            <p className="text-[16.5px] text-white/80 leading-relaxed max-w-[460px] mx-auto lg:mx-0">
               We&apos;re still building DEBS. Leave your details and we&apos;ll
               contact you when it opens.
             </p>
           </div>
-          <div className="w-full max-w-[460px] lg:justify-self-end">
+          <div className="w-full max-w-[460px] mx-auto lg:mx-0 lg:justify-self-end">
             <WaitlistForm />
           </div>
         </div>
