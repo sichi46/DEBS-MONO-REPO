@@ -74,21 +74,7 @@ const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
 });
 
 /* ── Brand aside panel ── */
-function AsidePanel({
-  quote,
-  who,
-  where,
-}: {
-  quote: string;
-  who: string;
-  where: string;
-}) {
-  const initials = who
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
+function AsidePanel({ quote }: { quote: string }) {
   return (
     <div
       className="hidden lg:flex w-[44%] max-w-[560px] shrink-0 flex-col relative overflow-hidden"
@@ -126,7 +112,7 @@ function AsidePanel({
           className="text-[11px] font-bold uppercase tracking-[.12em] mb-3"
           style={{ color: "#EFB35E" }}
         >
-          Zambian. Trusted. Yours.
+          Built in Zambia · Coming soon
         </p>
         <h2
           className="text-[34px] font-semibold leading-[1.18] mb-3.5"
@@ -140,21 +126,11 @@ function AsidePanel({
         <p className="text-[15.5px] leading-relaxed opacity-90 max-w-[380px]">
           {quote}
         </p>
-        {/* Testimonial */}
-        <div className="flex items-center gap-3 mt-6">
-          <div className="h-10 w-10 rounded-full bg-emerald-500/80 flex items-center justify-center text-white text-sm font-bold shrink-0">
-            {initials}
-          </div>
-          <div>
-            <p className="text-sm font-bold">{who}</p>
-            <p className="text-xs opacity-80">{where}</p>
-          </div>
-        </div>
       </div>
 
       {/* Trust badges */}
       <div className="relative px-11 pb-10 flex flex-wrap gap-5">
-        {["Regulated by PIA", "Bank-level security", "10,000+ families"].map(
+        {["Built in Lusaka", "Mobile Money payments", "Launching soon"].map(
           (t) => (
             <div
               key={t}
@@ -213,11 +189,7 @@ export function LoginForm() {
 
   return (
     <div className="flex min-h-screen">
-      <AsidePanel
-        quote="The modern, transparent way for Zambian families to manage insurance and investments — all in one place."
-        who="Joseph Mwale"
-        where="Kitwe, Zambia"
-      />
+      <AsidePanel quote="A modern, transparent way for Zambian families to buy, pay for and claim on insurance — all from your phone." />
 
       {/* Form panel */}
       <div className="flex-1 flex flex-col items-center justify-center px-10 py-12 bg-background">
