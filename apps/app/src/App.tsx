@@ -18,6 +18,11 @@ import {
 // Dashboard Features
 import { DashboardOverview } from "./features/dashboard";
 import { PoliciesPage, PolicyDetailsPage } from "./features/policies";
+import {
+  ProductsPage,
+  ProductPage,
+  AssessmentPage,
+} from "./features/health-check";
 import { CreditCard, FileText } from "lucide-react";
 import { ComingSoon } from "./components/common/ComingSoon";
 import { SettingsPage } from "./features/settings";
@@ -112,10 +117,12 @@ function App() {
               path="payments/*"
               element={<Navigate to="/dashboard/payments" replace />}
             />
-            {/* Browse plans is hidden until the products are confirmed. */}
+            {/* Products: the Financial Health Check workbooks. */}
+            <Route path="browse" element={<ProductsPage />} />
+            <Route path="browse/:productId" element={<ProductPage />} />
             <Route
-              path="browse/*"
-              element={<Navigate to="/dashboard" replace />}
+              path="browse/:productId/assessment"
+              element={<AssessmentPage />}
             />
             <Route path="settings" element={<SettingsPage />} />
           </Route>

@@ -1,0 +1,3450 @@
+[
+  {
+    "name": "healthy",
+    "inputs": {
+      "prior": {
+        "revenue": 850000,
+        "cogs": 510000,
+        "opex": 230000,
+        "interest": 18000,
+        "otherIncome": 0,
+        "tax": 27600,
+        "cash": 45000,
+        "receivables": 70000,
+        "inventory": 90000,
+        "otherCurrentAssets": 10000,
+        "fixedAssets": 300000,
+        "otherLongTermAssets": 0,
+        "payables": 55000,
+        "shortTermDebt": 40000,
+        "otherCurrentLiabilities": 15000,
+        "longTermDebt": 120000,
+        "otherLongTermLiabilities": 0,
+        "equity": 285000
+      },
+      "current": {
+        "revenue": 1020000,
+        "cogs": 600000,
+        "opex": 262000,
+        "interest": 22000,
+        "otherIncome": 5000,
+        "tax": 42300,
+        "cash": 60000,
+        "receivables": 95000,
+        "inventory": 110000,
+        "otherCurrentAssets": 12000,
+        "fixedAssets": 340000,
+        "otherLongTermAssets": 20000,
+        "payables": 68000,
+        "shortTermDebt": 45000,
+        "otherCurrentLiabilities": 18000,
+        "longTermDebt": 140000,
+        "otherLongTermLiabilities": 0,
+        "equity": 366000
+      }
+    },
+    "deal": {
+      "amount": 150000,
+      "share": 0.2,
+      "years": 4,
+      "growth": 0.1,
+      "payout": 0.3,
+      "exitMultiple": 5,
+      "targetReturn": 0.2
+    },
+    "tax": { "rate": 0.3, "alreadyPaid": 20000, "monthsLeft": 6 },
+    "dashBenchmarks": {},
+    "scoreBenchmarks": {},
+    "business": {
+      "figures": {
+        "prior": {
+          "revenue": 850000,
+          "cogs": 510000,
+          "opex": 230000,
+          "interest": 18000,
+          "otherIncome": 0,
+          "tax": 27600,
+          "cash": 45000,
+          "receivables": 70000,
+          "inventory": 90000,
+          "otherCurrentAssets": 10000,
+          "fixedAssets": 300000,
+          "otherLongTermAssets": 0,
+          "payables": 55000,
+          "shortTermDebt": 40000,
+          "otherCurrentLiabilities": 15000,
+          "longTermDebt": 120000,
+          "otherLongTermLiabilities": 0,
+          "equity": 285000,
+          "grossProfit": 340000,
+          "ebit": 110000,
+          "ebt": 92000,
+          "netIncome": 64400,
+          "totalCurrentAssets": 215000,
+          "totalAssets": 515000,
+          "totalCurrentLiabilities": 110000,
+          "totalLiabilities": 230000,
+          "totalLiabilitiesAndEquity": 515000
+        },
+        "current": {
+          "revenue": 1020000,
+          "cogs": 600000,
+          "opex": 262000,
+          "interest": 22000,
+          "otherIncome": 5000,
+          "tax": 42300,
+          "cash": 60000,
+          "receivables": 95000,
+          "inventory": 110000,
+          "otherCurrentAssets": 12000,
+          "fixedAssets": 340000,
+          "otherLongTermAssets": 20000,
+          "payables": 68000,
+          "shortTermDebt": 45000,
+          "otherCurrentLiabilities": 18000,
+          "longTermDebt": 140000,
+          "otherLongTermLiabilities": 0,
+          "equity": 366000,
+          "grossProfit": 420000,
+          "ebit": 158000,
+          "ebt": 141000,
+          "netIncome": 98700,
+          "totalCurrentAssets": 277000,
+          "totalAssets": 637000,
+          "totalCurrentLiabilities": 131000,
+          "totalLiabilities": 271000,
+          "totalLiabilitiesAndEquity": 637000
+        }
+      },
+      "balance": { "prior": "OK", "current": "OK" },
+      "ratios": {
+        "prior": {
+          "currentRatio": 1.95454545454545,
+          "quickRatio": 1.13636363636364,
+          "cashRatio": 0.409090909090909,
+          "workingCapital": 105000,
+          "grossMargin": 0.4,
+          "operatingMargin": 0.129411764705882,
+          "netMargin": 0.0757647058823529,
+          "roa": 0.12504854368932,
+          "roe": 0.225964912280702,
+          "debtToEquity": 0.56140350877193,
+          "debtToAssets": 0.310679611650485,
+          "liabilitiesToEquity": 0.807017543859649,
+          "interestCoverage": 6.11111111111111,
+          "assetTurnover": 1.6504854368932,
+          "inventoryTurnover": 5.66666666666667,
+          "dio": 64.4117647058824,
+          "receivablesTurnover": 12.1428571428571,
+          "dso": 30.0588235294118,
+          "payablesTurnover": 9.27272727272727,
+          "dpo": 39.3627450980392,
+          "ccc": 55.1078431372549
+        },
+        "current": {
+          "currentRatio": 2.11450381679389,
+          "quickRatio": 1.27480916030534,
+          "cashRatio": 0.458015267175573,
+          "workingCapital": 146000,
+          "grossMargin": 0.411764705882353,
+          "operatingMargin": 0.154901960784314,
+          "netMargin": 0.096764705882353,
+          "roa": 0.154945054945055,
+          "roe": 0.269672131147541,
+          "debtToEquity": 0.505464480874317,
+          "debtToAssets": 0.290423861852433,
+          "liabilitiesToEquity": 0.740437158469945,
+          "interestCoverage": 7.18181818181818,
+          "assetTurnover": 1.60125588697017,
+          "inventoryTurnover": 5.45454545454545,
+          "dio": 66.9166666666667,
+          "receivablesTurnover": 10.7368421052632,
+          "dso": 33.9950980392157,
+          "payablesTurnover": 8.82352941176471,
+          "dpo": 41.3666666666667,
+          "ccc": 59.5450980392157
+        }
+      },
+      "dashboard": [
+        {
+          "key": "currentRatio",
+          "current": 2.11450381679389,
+          "prior": 1.95454545454545,
+          "trend": "improving",
+          "good": 1.5,
+          "watch": 1,
+          "status": "good"
+        },
+        {
+          "key": "quickRatio",
+          "current": 1.27480916030534,
+          "prior": 1.13636363636364,
+          "trend": "improving",
+          "good": 1,
+          "watch": 0.7,
+          "status": "good"
+        },
+        {
+          "key": "grossMargin",
+          "current": 0.411764705882353,
+          "prior": 0.4,
+          "trend": "improving",
+          "good": 0.4,
+          "watch": 0.25,
+          "status": "good"
+        },
+        {
+          "key": "netMargin",
+          "current": 0.096764705882353,
+          "prior": 0.0757647058823529,
+          "trend": "improving",
+          "good": 0.1,
+          "watch": 0.05,
+          "status": "watch"
+        },
+        {
+          "key": "roa",
+          "current": 0.154945054945055,
+          "prior": 0.12504854368932,
+          "trend": "improving",
+          "good": 0.05,
+          "watch": 0.02,
+          "status": "good"
+        },
+        {
+          "key": "roe",
+          "current": 0.269672131147541,
+          "prior": 0.225964912280702,
+          "trend": "improving",
+          "good": 0.15,
+          "watch": 0.08,
+          "status": "good"
+        },
+        {
+          "key": "debtToEquity",
+          "current": 0.505464480874317,
+          "prior": 0.56140350877193,
+          "trend": "improving",
+          "good": 1,
+          "watch": 2,
+          "status": "good"
+        },
+        {
+          "key": "interestCoverage",
+          "current": 7.18181818181818,
+          "prior": 6.11111111111111,
+          "trend": "improving",
+          "good": 3,
+          "watch": 1.5,
+          "status": "good"
+        },
+        {
+          "key": "dso",
+          "current": 33.9950980392157,
+          "prior": 30.0588235294118,
+          "trend": "declining",
+          "good": 30,
+          "watch": 45,
+          "status": "watch"
+        },
+        {
+          "key": "ccc",
+          "current": 59.5450980392157,
+          "prior": 55.1078431372549,
+          "trend": "declining",
+          "good": 45,
+          "watch": 75,
+          "status": "watch"
+        }
+      ],
+      "counts": { "good": 7, "watch": 3, "weak": 0 }
+    },
+    "investor": {
+      "figures": {
+        "prior": {
+          "revenue": 850000,
+          "cogs": 510000,
+          "opex": 230000,
+          "interest": 18000,
+          "otherIncome": 0,
+          "tax": 27600,
+          "cash": 45000,
+          "receivables": 70000,
+          "inventory": 90000,
+          "otherCurrentAssets": 10000,
+          "fixedAssets": 300000,
+          "otherLongTermAssets": 0,
+          "payables": 55000,
+          "shortTermDebt": 40000,
+          "otherCurrentLiabilities": 15000,
+          "longTermDebt": 120000,
+          "otherLongTermLiabilities": 0,
+          "equity": 285000,
+          "grossProfit": 340000,
+          "ebit": 110000,
+          "ebt": 92000,
+          "netIncome": 64400,
+          "totalCurrentAssets": 215000,
+          "totalAssets": 515000,
+          "totalCurrentLiabilities": 110000,
+          "totalLiabilities": 230000,
+          "totalLiabilitiesAndEquity": 515000
+        },
+        "current": {
+          "revenue": 1020000,
+          "cogs": 600000,
+          "opex": 262000,
+          "interest": 22000,
+          "otherIncome": 5000,
+          "tax": 42300,
+          "cash": 60000,
+          "receivables": 95000,
+          "inventory": 110000,
+          "otherCurrentAssets": 12000,
+          "fixedAssets": 340000,
+          "otherLongTermAssets": 20000,
+          "payables": 68000,
+          "shortTermDebt": 45000,
+          "otherCurrentLiabilities": 18000,
+          "longTermDebt": 140000,
+          "otherLongTermLiabilities": 0,
+          "equity": 366000,
+          "grossProfit": 420000,
+          "ebit": 158000,
+          "ebt": 141000,
+          "netIncome": 98700,
+          "totalCurrentAssets": 277000,
+          "totalAssets": 637000,
+          "totalCurrentLiabilities": 131000,
+          "totalLiabilities": 271000,
+          "totalLiabilitiesAndEquity": 637000
+        }
+      },
+      "balance": { "prior": "OK", "current": "OK" },
+      "difference": { "prior": 0, "current": 0 },
+      "estimatedEquity": { "prior": 285000, "current": 366000 },
+      "dataCheck": "passed",
+      "ratios": {
+        "prior": {
+          "currentRatio": 1.95454545454545,
+          "quickRatio": 1.13636363636364,
+          "cashRatio": 0.409090909090909,
+          "workingCapital": 105000,
+          "grossMargin": 0.4,
+          "operatingMargin": 0.129411764705882,
+          "netMargin": 0.0757647058823529,
+          "roa": 0.12504854368932,
+          "roe": 0.225964912280702,
+          "debtToEquity": 0.56140350877193,
+          "debtToAssets": 0.310679611650485,
+          "liabilitiesToEquity": 0.807017543859649,
+          "interestCoverage": 6.11111111111111,
+          "assetTurnover": 1.6504854368932,
+          "inventoryTurnover": 5.66666666666667,
+          "dio": 64.4117647058824,
+          "receivablesTurnover": 12.1428571428571,
+          "dso": 30.0588235294118,
+          "payablesTurnover": 9.27272727272727,
+          "dpo": 39.3627450980392,
+          "ccc": 55.1078431372549
+        },
+        "current": {
+          "currentRatio": 2.11450381679389,
+          "quickRatio": 1.27480916030534,
+          "cashRatio": 0.458015267175573,
+          "workingCapital": 146000,
+          "grossMargin": 0.411764705882353,
+          "operatingMargin": 0.154901960784314,
+          "netMargin": 0.096764705882353,
+          "roa": 0.154945054945055,
+          "roe": 0.269672131147541,
+          "debtToEquity": 0.505464480874317,
+          "debtToAssets": 0.290423861852433,
+          "liabilitiesToEquity": 0.740437158469945,
+          "interestCoverage": 7.18181818181818,
+          "assetTurnover": 1.60125588697017,
+          "inventoryTurnover": 5.45454545454545,
+          "dio": 66.9166666666667,
+          "receivablesTurnover": 10.7368421052632,
+          "dso": 33.9950980392157,
+          "payablesTurnover": 8.82352941176471,
+          "dpo": 41.3666666666667,
+          "ccc": 59.5450980392157
+        }
+      },
+      "dashboard": [
+        {
+          "key": "currentRatio",
+          "current": 2.11450381679389,
+          "prior": 1.95454545454545,
+          "trend": "improving",
+          "good": 1.5,
+          "watch": 1,
+          "status": "good"
+        },
+        {
+          "key": "quickRatio",
+          "current": 1.27480916030534,
+          "prior": 1.13636363636364,
+          "trend": "improving",
+          "good": 1,
+          "watch": 0.7,
+          "status": "good"
+        },
+        {
+          "key": "grossMargin",
+          "current": 0.411764705882353,
+          "prior": 0.4,
+          "trend": "improving",
+          "good": 0.4,
+          "watch": 0.25,
+          "status": "good"
+        },
+        {
+          "key": "netMargin",
+          "current": 0.096764705882353,
+          "prior": 0.0757647058823529,
+          "trend": "improving",
+          "good": 0.1,
+          "watch": 0.05,
+          "status": "watch"
+        },
+        {
+          "key": "roa",
+          "current": 0.154945054945055,
+          "prior": 0.12504854368932,
+          "trend": "improving",
+          "good": 0.05,
+          "watch": 0.02,
+          "status": "good"
+        },
+        {
+          "key": "roe",
+          "current": 0.269672131147541,
+          "prior": 0.225964912280702,
+          "trend": "improving",
+          "good": 0.15,
+          "watch": 0.08,
+          "status": "good"
+        },
+        {
+          "key": "debtToEquity",
+          "current": 0.505464480874317,
+          "prior": 0.56140350877193,
+          "trend": "improving",
+          "good": 1,
+          "watch": 2,
+          "status": "good"
+        },
+        {
+          "key": "interestCoverage",
+          "current": 7.18181818181818,
+          "prior": 6.11111111111111,
+          "trend": "improving",
+          "good": 3,
+          "watch": 1.5,
+          "status": "good"
+        },
+        {
+          "key": "dso",
+          "current": 33.9950980392157,
+          "prior": 30.0588235294118,
+          "trend": "declining",
+          "good": 30,
+          "watch": 45,
+          "status": "watch"
+        },
+        {
+          "key": "ccc",
+          "current": 59.5450980392157,
+          "prior": 55.1078431372549,
+          "trend": "declining",
+          "good": 45,
+          "watch": 75,
+          "status": "watch"
+        }
+      ],
+      "counts": { "good": 7, "watch": 3, "weak": 0 },
+      "investor": {
+        "valuation": {
+          "impliedValue": 750000,
+          "priceToEarnings": 7.59878419452888,
+          "priceToSales": 0.735294117647059,
+          "priceToBook": 2.04918032786885,
+          "earningsYield": 0.1316,
+          "shareOfProfit": 19740,
+          "paybackYears": 7.59878419452888
+        },
+        "scenario": [
+          {
+            "year": 0,
+            "profit": 98700,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": -150000
+          },
+          {
+            "year": 1,
+            "profit": 108570,
+            "dividends": 6514.2,
+            "sale": 0,
+            "cashFlow": 6514.2
+          },
+          {
+            "year": 2,
+            "profit": 119427,
+            "dividends": 7165.62,
+            "sale": 0,
+            "cashFlow": 7165.62
+          },
+          {
+            "year": 3,
+            "profit": 131369.7,
+            "dividends": 7882.182,
+            "sale": 0,
+            "cashFlow": 7882.182
+          },
+          {
+            "year": 4,
+            "profit": 144506.67,
+            "dividends": 8670.40020000001,
+            "sale": 144506.67,
+            "cashFlow": 153177.0702
+          },
+          {
+            "year": 5,
+            "profit": 158957.337,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": 0
+          }
+        ],
+        "results": {
+          "totalBack": 174739.0722,
+          "profit": 24739.0722000001,
+          "moneyMultiple": 1.164927148,
+          "irr": 0.0415395299237835,
+          "verdict": "Below target"
+        },
+        "scorecard": [
+          {
+            "key": "salesGrowth",
+            "current": 0.2,
+            "prior": null,
+            "trend": null,
+            "good": 0.1,
+            "watch": 0,
+            "status": "good"
+          },
+          {
+            "key": "netProfitGrowth",
+            "current": 0.532608695652174,
+            "prior": null,
+            "trend": null,
+            "good": 0.1,
+            "watch": 0,
+            "status": "good"
+          },
+          {
+            "key": "operatingMargin",
+            "current": 0.154901960784314,
+            "prior": 0.129411764705882,
+            "trend": "improving",
+            "good": 0.15,
+            "watch": 0.08,
+            "status": "good"
+          },
+          {
+            "key": "roe",
+            "current": 0.269672131147541,
+            "prior": 0.225964912280702,
+            "trend": "improving",
+            "good": 0.15,
+            "watch": 0.08,
+            "status": "good"
+          },
+          {
+            "key": "currentRatio",
+            "current": 2.11450381679389,
+            "prior": 1.95454545454545,
+            "trend": "improving",
+            "good": 1.5,
+            "watch": 1,
+            "status": "good"
+          },
+          {
+            "key": "cashCover",
+            "current": 0.835266821345708,
+            "prior": 0.72972972972973,
+            "trend": "improving",
+            "good": 6,
+            "watch": 3,
+            "status": "weak"
+          },
+          {
+            "key": "debtToEquity",
+            "current": 0.505464480874317,
+            "prior": 0.56140350877193,
+            "trend": "improving",
+            "good": 1,
+            "watch": 2,
+            "status": "good"
+          },
+          {
+            "key": "interestCoverage",
+            "current": 7.18181818181818,
+            "prior": 6.11111111111111,
+            "trend": "improving",
+            "good": 3,
+            "watch": 1.5,
+            "status": "good"
+          },
+          {
+            "key": "netDebtToEbit",
+            "current": 0.791139240506329,
+            "prior": 1.04545454545455,
+            "trend": "improving",
+            "good": 2,
+            "watch": 4,
+            "status": "good"
+          }
+        ],
+        "counts": { "good": 8, "watch": 0, "weak": 1 }
+      },
+      "tax": {
+        "prior": {
+          "revenue": 850000,
+          "cogs": 510000,
+          "opex": 230000,
+          "interest": 18000,
+          "otherIncome": 0,
+          "profitBeforeTax": 92000,
+          "taxExpense": 27600,
+          "taxShare": 0.3
+        },
+        "current": {
+          "revenue": 1020000,
+          "cogs": 600000,
+          "opex": 262000,
+          "interest": 22000,
+          "otherIncome": 5000,
+          "profitBeforeTax": 141000,
+          "taxExpense": 42300,
+          "taxShare": 0.3
+        },
+        "estimatedTax": 42300,
+        "stillToSetAside": 22300,
+        "monthlySetAside": 3716.66666666667
+      }
+    }
+  },
+  {
+    "name": "stressed",
+    "inputs": {
+      "prior": {
+        "revenue": 400000,
+        "cogs": 300000,
+        "opex": 120000,
+        "interest": 30000,
+        "otherIncome": 0,
+        "tax": 0,
+        "cash": 8000,
+        "receivables": 60000,
+        "inventory": 0,
+        "otherCurrentAssets": 2000,
+        "fixedAssets": 150000,
+        "otherLongTermAssets": 0,
+        "payables": 70000,
+        "shortTermDebt": 60000,
+        "otherCurrentLiabilities": 20000,
+        "longTermDebt": 100000,
+        "otherLongTermLiabilities": 0,
+        "equity": -30000
+      },
+      "current": {
+        "revenue": 360000,
+        "cogs": 290000,
+        "opex": 110000,
+        "interest": 35000,
+        "otherIncome": -8000,
+        "tax": 0,
+        "cash": 3000,
+        "receivables": 75000,
+        "inventory": 0,
+        "otherCurrentAssets": 2000,
+        "fixedAssets": 130000,
+        "otherLongTermAssets": 0,
+        "payables": 95000,
+        "shortTermDebt": 80000,
+        "otherCurrentLiabilities": 30000,
+        "longTermDebt": 110000,
+        "otherLongTermLiabilities": 5000,
+        "equity": -110000
+      }
+    },
+    "deal": {
+      "amount": 50000,
+      "share": 0.4,
+      "years": 2,
+      "growth": -0.1,
+      "payout": 0,
+      "exitMultiple": 3,
+      "targetReturn": 0.25
+    },
+    "tax": { "rate": 0.3, "alreadyPaid": 0, "monthsLeft": 3 },
+    "dashBenchmarks": {},
+    "scoreBenchmarks": {},
+    "business": {
+      "figures": {
+        "prior": {
+          "revenue": 400000,
+          "cogs": 300000,
+          "opex": 120000,
+          "interest": 30000,
+          "otherIncome": 0,
+          "tax": 0,
+          "cash": 8000,
+          "receivables": 60000,
+          "inventory": 0,
+          "otherCurrentAssets": 2000,
+          "fixedAssets": 150000,
+          "otherLongTermAssets": 0,
+          "payables": 70000,
+          "shortTermDebt": 60000,
+          "otherCurrentLiabilities": 20000,
+          "longTermDebt": 100000,
+          "otherLongTermLiabilities": 0,
+          "equity": -30000,
+          "grossProfit": 100000,
+          "ebit": -20000,
+          "ebt": -50000,
+          "netIncome": -50000,
+          "totalCurrentAssets": 70000,
+          "totalAssets": 220000,
+          "totalCurrentLiabilities": 150000,
+          "totalLiabilities": 250000,
+          "totalLiabilitiesAndEquity": 220000
+        },
+        "current": {
+          "revenue": 360000,
+          "cogs": 290000,
+          "opex": 110000,
+          "interest": 35000,
+          "otherIncome": -8000,
+          "tax": 0,
+          "cash": 3000,
+          "receivables": 75000,
+          "inventory": 0,
+          "otherCurrentAssets": 2000,
+          "fixedAssets": 130000,
+          "otherLongTermAssets": 0,
+          "payables": 95000,
+          "shortTermDebt": 80000,
+          "otherCurrentLiabilities": 30000,
+          "longTermDebt": 110000,
+          "otherLongTermLiabilities": 5000,
+          "equity": -110000,
+          "grossProfit": 70000,
+          "ebit": -40000,
+          "ebt": -83000,
+          "netIncome": -83000,
+          "totalCurrentAssets": 80000,
+          "totalAssets": 210000,
+          "totalCurrentLiabilities": 205000,
+          "totalLiabilities": 320000,
+          "totalLiabilitiesAndEquity": 210000
+        }
+      },
+      "balance": { "prior": "OK", "current": "OK" },
+      "ratios": {
+        "prior": {
+          "currentRatio": 0.466666666666667,
+          "quickRatio": 0.466666666666667,
+          "cashRatio": 0.0533333333333333,
+          "workingCapital": -80000,
+          "grossMargin": 0.25,
+          "operatingMargin": -0.05,
+          "netMargin": -0.125,
+          "roa": -0.227272727272727,
+          "roe": 1.66666666666667,
+          "debtToEquity": -5.33333333333333,
+          "debtToAssets": 0.727272727272727,
+          "liabilitiesToEquity": -8.33333333333333,
+          "interestCoverage": -0.666666666666667,
+          "assetTurnover": 1.81818181818182,
+          "inventoryTurnover": null,
+          "dio": null,
+          "receivablesTurnover": 6.66666666666667,
+          "dso": 54.75,
+          "payablesTurnover": 4.28571428571429,
+          "dpo": 85.1666666666667,
+          "ccc": null
+        },
+        "current": {
+          "currentRatio": 0.390243902439024,
+          "quickRatio": 0.390243902439024,
+          "cashRatio": 0.0146341463414634,
+          "workingCapital": -125000,
+          "grossMargin": 0.194444444444444,
+          "operatingMargin": -0.111111111111111,
+          "netMargin": -0.230555555555556,
+          "roa": -0.395238095238095,
+          "roe": 0.754545454545455,
+          "debtToEquity": -1.72727272727273,
+          "debtToAssets": 0.904761904761905,
+          "liabilitiesToEquity": -2.90909090909091,
+          "interestCoverage": -1.14285714285714,
+          "assetTurnover": 1.71428571428571,
+          "inventoryTurnover": null,
+          "dio": null,
+          "receivablesTurnover": 4.8,
+          "dso": 76.0416666666667,
+          "payablesTurnover": 3.05263157894737,
+          "dpo": 119.568965517241,
+          "ccc": null
+        }
+      },
+      "dashboard": [
+        {
+          "key": "currentRatio",
+          "current": 0.390243902439024,
+          "prior": 0.466666666666667,
+          "trend": "declining",
+          "good": 1.5,
+          "watch": 1,
+          "status": "weak"
+        },
+        {
+          "key": "quickRatio",
+          "current": 0.390243902439024,
+          "prior": 0.466666666666667,
+          "trend": "declining",
+          "good": 1,
+          "watch": 0.7,
+          "status": "weak"
+        },
+        {
+          "key": "grossMargin",
+          "current": 0.194444444444444,
+          "prior": 0.25,
+          "trend": "declining",
+          "good": 0.4,
+          "watch": 0.25,
+          "status": "weak"
+        },
+        {
+          "key": "netMargin",
+          "current": -0.230555555555556,
+          "prior": -0.125,
+          "trend": "declining",
+          "good": 0.1,
+          "watch": 0.05,
+          "status": "weak"
+        },
+        {
+          "key": "roa",
+          "current": -0.395238095238095,
+          "prior": -0.227272727272727,
+          "trend": "declining",
+          "good": 0.05,
+          "watch": 0.02,
+          "status": "weak"
+        },
+        {
+          "key": "roe",
+          "current": 0.754545454545455,
+          "prior": 1.66666666666667,
+          "trend": "declining",
+          "good": 0.15,
+          "watch": 0.08,
+          "status": "good"
+        },
+        {
+          "key": "debtToEquity",
+          "current": -1.72727272727273,
+          "prior": -5.33333333333333,
+          "trend": "declining",
+          "good": 1,
+          "watch": 2,
+          "status": "good"
+        },
+        {
+          "key": "interestCoverage",
+          "current": -1.14285714285714,
+          "prior": -0.666666666666667,
+          "trend": "declining",
+          "good": 3,
+          "watch": 1.5,
+          "status": "weak"
+        },
+        {
+          "key": "dso",
+          "current": 76.0416666666667,
+          "prior": 54.75,
+          "trend": "declining",
+          "good": 30,
+          "watch": 45,
+          "status": "weak"
+        },
+        {
+          "key": "ccc",
+          "current": null,
+          "prior": null,
+          "trend": null,
+          "good": 45,
+          "watch": 75,
+          "status": null
+        }
+      ],
+      "counts": { "good": 2, "watch": 0, "weak": 7 }
+    },
+    "investor": {
+      "figures": {
+        "prior": {
+          "revenue": 400000,
+          "cogs": 300000,
+          "opex": 120000,
+          "interest": 30000,
+          "otherIncome": 0,
+          "tax": 0,
+          "cash": 8000,
+          "receivables": 60000,
+          "inventory": 0,
+          "otherCurrentAssets": 2000,
+          "fixedAssets": 150000,
+          "otherLongTermAssets": 0,
+          "payables": 70000,
+          "shortTermDebt": 60000,
+          "otherCurrentLiabilities": 20000,
+          "longTermDebt": 100000,
+          "otherLongTermLiabilities": 0,
+          "equity": -30000,
+          "grossProfit": 100000,
+          "ebit": -20000,
+          "ebt": -50000,
+          "netIncome": -50000,
+          "totalCurrentAssets": 70000,
+          "totalAssets": 220000,
+          "totalCurrentLiabilities": 150000,
+          "totalLiabilities": 250000,
+          "totalLiabilitiesAndEquity": 220000
+        },
+        "current": {
+          "revenue": 360000,
+          "cogs": 290000,
+          "opex": 110000,
+          "interest": 35000,
+          "otherIncome": -8000,
+          "tax": 0,
+          "cash": 3000,
+          "receivables": 75000,
+          "inventory": 0,
+          "otherCurrentAssets": 2000,
+          "fixedAssets": 130000,
+          "otherLongTermAssets": 0,
+          "payables": 95000,
+          "shortTermDebt": 80000,
+          "otherCurrentLiabilities": 30000,
+          "longTermDebt": 110000,
+          "otherLongTermLiabilities": 5000,
+          "equity": -110000,
+          "grossProfit": 70000,
+          "ebit": -40000,
+          "ebt": -83000,
+          "netIncome": -83000,
+          "totalCurrentAssets": 80000,
+          "totalAssets": 210000,
+          "totalCurrentLiabilities": 205000,
+          "totalLiabilities": 320000,
+          "totalLiabilitiesAndEquity": 210000
+        }
+      },
+      "balance": { "prior": "OK", "current": "OK" },
+      "difference": { "prior": 0, "current": 0 },
+      "estimatedEquity": { "prior": -30000, "current": -110000 },
+      "dataCheck": "passed",
+      "ratios": {
+        "prior": {
+          "currentRatio": 0.466666666666667,
+          "quickRatio": 0.466666666666667,
+          "cashRatio": 0.0533333333333333,
+          "workingCapital": -80000,
+          "grossMargin": 0.25,
+          "operatingMargin": -0.05,
+          "netMargin": -0.125,
+          "roa": -0.227272727272727,
+          "roe": 1.66666666666667,
+          "debtToEquity": -5.33333333333333,
+          "debtToAssets": 0.727272727272727,
+          "liabilitiesToEquity": -8.33333333333333,
+          "interestCoverage": -0.666666666666667,
+          "assetTurnover": 1.81818181818182,
+          "inventoryTurnover": null,
+          "dio": null,
+          "receivablesTurnover": 6.66666666666667,
+          "dso": 54.75,
+          "payablesTurnover": 4.28571428571429,
+          "dpo": 85.1666666666667,
+          "ccc": null
+        },
+        "current": {
+          "currentRatio": 0.390243902439024,
+          "quickRatio": 0.390243902439024,
+          "cashRatio": 0.0146341463414634,
+          "workingCapital": -125000,
+          "grossMargin": 0.194444444444444,
+          "operatingMargin": -0.111111111111111,
+          "netMargin": -0.230555555555556,
+          "roa": -0.395238095238095,
+          "roe": 0.754545454545455,
+          "debtToEquity": -1.72727272727273,
+          "debtToAssets": 0.904761904761905,
+          "liabilitiesToEquity": -2.90909090909091,
+          "interestCoverage": -1.14285714285714,
+          "assetTurnover": 1.71428571428571,
+          "inventoryTurnover": null,
+          "dio": null,
+          "receivablesTurnover": 4.8,
+          "dso": 76.0416666666667,
+          "payablesTurnover": 3.05263157894737,
+          "dpo": 119.568965517241,
+          "ccc": null
+        }
+      },
+      "dashboard": [
+        {
+          "key": "currentRatio",
+          "current": 0.390243902439024,
+          "prior": 0.466666666666667,
+          "trend": "declining",
+          "good": 1.5,
+          "watch": 1,
+          "status": "weak"
+        },
+        {
+          "key": "quickRatio",
+          "current": 0.390243902439024,
+          "prior": 0.466666666666667,
+          "trend": "declining",
+          "good": 1,
+          "watch": 0.7,
+          "status": "weak"
+        },
+        {
+          "key": "grossMargin",
+          "current": 0.194444444444444,
+          "prior": 0.25,
+          "trend": "declining",
+          "good": 0.4,
+          "watch": 0.25,
+          "status": "weak"
+        },
+        {
+          "key": "netMargin",
+          "current": -0.230555555555556,
+          "prior": -0.125,
+          "trend": "declining",
+          "good": 0.1,
+          "watch": 0.05,
+          "status": "weak"
+        },
+        {
+          "key": "roa",
+          "current": -0.395238095238095,
+          "prior": -0.227272727272727,
+          "trend": "declining",
+          "good": 0.05,
+          "watch": 0.02,
+          "status": "weak"
+        },
+        {
+          "key": "roe",
+          "current": 0.754545454545455,
+          "prior": 1.66666666666667,
+          "trend": "declining",
+          "good": 0.15,
+          "watch": 0.08,
+          "status": "good"
+        },
+        {
+          "key": "debtToEquity",
+          "current": -1.72727272727273,
+          "prior": -5.33333333333333,
+          "trend": "declining",
+          "good": 1,
+          "watch": 2,
+          "status": "good"
+        },
+        {
+          "key": "interestCoverage",
+          "current": -1.14285714285714,
+          "prior": -0.666666666666667,
+          "trend": "declining",
+          "good": 3,
+          "watch": 1.5,
+          "status": "weak"
+        },
+        {
+          "key": "dso",
+          "current": 76.0416666666667,
+          "prior": 54.75,
+          "trend": "declining",
+          "good": 30,
+          "watch": 45,
+          "status": "weak"
+        },
+        {
+          "key": "ccc",
+          "current": null,
+          "prior": null,
+          "trend": null,
+          "good": 45,
+          "watch": 75,
+          "status": null
+        }
+      ],
+      "counts": { "good": 2, "watch": 0, "weak": 7 },
+      "investor": {
+        "valuation": {
+          "impliedValue": 125000,
+          "priceToEarnings": null,
+          "priceToSales": 0.347222222222222,
+          "priceToBook": null,
+          "earningsYield": -0.664,
+          "shareOfProfit": -33200,
+          "paybackYears": null
+        },
+        "scenario": [
+          {
+            "year": 0,
+            "profit": -83000,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": -50000
+          },
+          {
+            "year": 1,
+            "profit": -74700,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": 0
+          },
+          {
+            "year": 2,
+            "profit": -67230,
+            "dividends": 0,
+            "sale": -80676,
+            "cashFlow": -80676
+          },
+          {
+            "year": 3,
+            "profit": -60507,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": 0
+          },
+          {
+            "year": 4,
+            "profit": -54456.3,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": 0
+          },
+          {
+            "year": 5,
+            "profit": -49010.67,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": 0
+          }
+        ],
+        "results": {
+          "totalBack": -80676,
+          "profit": -130676,
+          "moneyMultiple": -1.61352,
+          "irr": null,
+          "verdict": null
+        },
+        "scorecard": [
+          {
+            "key": "salesGrowth",
+            "current": -0.1,
+            "prior": null,
+            "trend": null,
+            "good": 0.1,
+            "watch": 0,
+            "status": "weak"
+          },
+          {
+            "key": "netProfitGrowth",
+            "current": null,
+            "prior": null,
+            "trend": null,
+            "good": 0.1,
+            "watch": 0,
+            "status": null
+          },
+          {
+            "key": "operatingMargin",
+            "current": -0.111111111111111,
+            "prior": -0.05,
+            "trend": "declining",
+            "good": 0.15,
+            "watch": 0.08,
+            "status": "weak"
+          },
+          {
+            "key": "roe",
+            "current": 0.754545454545455,
+            "prior": 1.66666666666667,
+            "trend": "declining",
+            "good": 0.15,
+            "watch": 0.08,
+            "status": "good"
+          },
+          {
+            "key": "currentRatio",
+            "current": 0.390243902439024,
+            "prior": 0.466666666666667,
+            "trend": "declining",
+            "good": 1.5,
+            "watch": 1,
+            "status": "weak"
+          },
+          {
+            "key": "cashCover",
+            "current": 0.09,
+            "prior": 0.228571428571429,
+            "trend": "declining",
+            "good": 6,
+            "watch": 3,
+            "status": "weak"
+          },
+          {
+            "key": "debtToEquity",
+            "current": -1.72727272727273,
+            "prior": -5.33333333333333,
+            "trend": "declining",
+            "good": 1,
+            "watch": 2,
+            "status": "good"
+          },
+          {
+            "key": "interestCoverage",
+            "current": -1.14285714285714,
+            "prior": -0.666666666666667,
+            "trend": "declining",
+            "good": 3,
+            "watch": 1.5,
+            "status": "weak"
+          },
+          {
+            "key": "netDebtToEbit",
+            "current": null,
+            "prior": null,
+            "trend": null,
+            "good": 2,
+            "watch": 4,
+            "status": null
+          }
+        ],
+        "counts": { "good": 2, "watch": 0, "weak": 5 }
+      },
+      "tax": {
+        "prior": {
+          "revenue": 400000,
+          "cogs": 300000,
+          "opex": 120000,
+          "interest": 30000,
+          "otherIncome": 0,
+          "profitBeforeTax": -50000,
+          "taxExpense": 0,
+          "taxShare": 0
+        },
+        "current": {
+          "revenue": 360000,
+          "cogs": 290000,
+          "opex": 110000,
+          "interest": 35000,
+          "otherIncome": -8000,
+          "profitBeforeTax": -83000,
+          "taxExpense": 0,
+          "taxShare": 0
+        },
+        "estimatedTax": 0,
+        "stillToSetAside": 0,
+        "monthlySetAside": 0
+      }
+    }
+  },
+  {
+    "name": "first-year",
+    "inputs": {
+      "prior": {
+        "revenue": 0,
+        "cogs": 0,
+        "opex": 0,
+        "interest": 0,
+        "otherIncome": 0,
+        "tax": 0,
+        "cash": 0,
+        "receivables": 0,
+        "inventory": 0,
+        "otherCurrentAssets": 0,
+        "fixedAssets": 0,
+        "otherLongTermAssets": 0,
+        "payables": 0,
+        "shortTermDebt": 0,
+        "otherCurrentLiabilities": 0,
+        "longTermDebt": 0,
+        "otherLongTermLiabilities": 0,
+        "equity": 0
+      },
+      "current": {
+        "revenue": 200000,
+        "cogs": 80000,
+        "opex": 90000,
+        "interest": 0,
+        "otherIncome": 0,
+        "tax": 9000,
+        "cash": 40000,
+        "receivables": 0,
+        "inventory": 20000,
+        "otherCurrentAssets": 0,
+        "fixedAssets": 30000,
+        "otherLongTermAssets": 0,
+        "payables": 10000,
+        "shortTermDebt": 0,
+        "otherCurrentLiabilities": 0,
+        "longTermDebt": 0,
+        "otherLongTermLiabilities": 0,
+        "equity": 80000
+      }
+    },
+    "deal": {
+      "amount": 30000,
+      "share": 0.25,
+      "years": 5,
+      "growth": 0.2,
+      "payout": 0.5,
+      "exitMultiple": 4,
+      "targetReturn": null
+    },
+    "tax": { "rate": 0.3, "alreadyPaid": 0, "monthsLeft": null },
+    "dashBenchmarks": {},
+    "scoreBenchmarks": {},
+    "business": {
+      "figures": {
+        "prior": {
+          "revenue": 0,
+          "cogs": 0,
+          "opex": 0,
+          "interest": 0,
+          "otherIncome": 0,
+          "tax": 0,
+          "cash": 0,
+          "receivables": 0,
+          "inventory": 0,
+          "otherCurrentAssets": 0,
+          "fixedAssets": 0,
+          "otherLongTermAssets": 0,
+          "payables": 0,
+          "shortTermDebt": 0,
+          "otherCurrentLiabilities": 0,
+          "longTermDebt": 0,
+          "otherLongTermLiabilities": 0,
+          "equity": 0,
+          "grossProfit": 0,
+          "ebit": 0,
+          "ebt": 0,
+          "netIncome": 0,
+          "totalCurrentAssets": 0,
+          "totalAssets": 0,
+          "totalCurrentLiabilities": 0,
+          "totalLiabilities": 0,
+          "totalLiabilitiesAndEquity": 0
+        },
+        "current": {
+          "revenue": 200000,
+          "cogs": 80000,
+          "opex": 90000,
+          "interest": 0,
+          "otherIncome": 0,
+          "tax": 9000,
+          "cash": 40000,
+          "receivables": 0,
+          "inventory": 20000,
+          "otherCurrentAssets": 0,
+          "fixedAssets": 30000,
+          "otherLongTermAssets": 0,
+          "payables": 10000,
+          "shortTermDebt": 0,
+          "otherCurrentLiabilities": 0,
+          "longTermDebt": 0,
+          "otherLongTermLiabilities": 0,
+          "equity": 80000,
+          "grossProfit": 120000,
+          "ebit": 30000,
+          "ebt": 30000,
+          "netIncome": 21000,
+          "totalCurrentAssets": 60000,
+          "totalAssets": 90000,
+          "totalCurrentLiabilities": 10000,
+          "totalLiabilities": 10000,
+          "totalLiabilitiesAndEquity": 90000
+        }
+      },
+      "balance": { "prior": "OK", "current": "OK" },
+      "ratios": {
+        "prior": {
+          "currentRatio": null,
+          "quickRatio": null,
+          "cashRatio": null,
+          "workingCapital": 0,
+          "grossMargin": null,
+          "operatingMargin": null,
+          "netMargin": null,
+          "roa": null,
+          "roe": null,
+          "debtToEquity": null,
+          "debtToAssets": null,
+          "liabilitiesToEquity": null,
+          "interestCoverage": null,
+          "assetTurnover": null,
+          "inventoryTurnover": null,
+          "dio": null,
+          "receivablesTurnover": null,
+          "dso": null,
+          "payablesTurnover": null,
+          "dpo": null,
+          "ccc": null
+        },
+        "current": {
+          "currentRatio": 6,
+          "quickRatio": 4,
+          "cashRatio": 4,
+          "workingCapital": 50000,
+          "grossMargin": 0.6,
+          "operatingMargin": 0.15,
+          "netMargin": 0.105,
+          "roa": 0.233333333333333,
+          "roe": 0.2625,
+          "debtToEquity": 0,
+          "debtToAssets": 0,
+          "liabilitiesToEquity": 0.125,
+          "interestCoverage": null,
+          "assetTurnover": 2.22222222222222,
+          "inventoryTurnover": 4,
+          "dio": 91.25,
+          "receivablesTurnover": null,
+          "dso": null,
+          "payablesTurnover": 8,
+          "dpo": 45.625,
+          "ccc": null
+        }
+      },
+      "dashboard": [
+        {
+          "key": "currentRatio",
+          "current": 6,
+          "prior": null,
+          "trend": null,
+          "good": 1.5,
+          "watch": 1,
+          "status": "good"
+        },
+        {
+          "key": "quickRatio",
+          "current": 4,
+          "prior": null,
+          "trend": null,
+          "good": 1,
+          "watch": 0.7,
+          "status": "good"
+        },
+        {
+          "key": "grossMargin",
+          "current": 0.6,
+          "prior": null,
+          "trend": null,
+          "good": 0.4,
+          "watch": 0.25,
+          "status": "good"
+        },
+        {
+          "key": "netMargin",
+          "current": 0.105,
+          "prior": null,
+          "trend": null,
+          "good": 0.1,
+          "watch": 0.05,
+          "status": "good"
+        },
+        {
+          "key": "roa",
+          "current": 0.233333333333333,
+          "prior": null,
+          "trend": null,
+          "good": 0.05,
+          "watch": 0.02,
+          "status": "good"
+        },
+        {
+          "key": "roe",
+          "current": 0.2625,
+          "prior": null,
+          "trend": null,
+          "good": 0.15,
+          "watch": 0.08,
+          "status": "good"
+        },
+        {
+          "key": "debtToEquity",
+          "current": 0,
+          "prior": null,
+          "trend": null,
+          "good": 1,
+          "watch": 2,
+          "status": "good"
+        },
+        {
+          "key": "interestCoverage",
+          "current": null,
+          "prior": null,
+          "trend": null,
+          "good": 3,
+          "watch": 1.5,
+          "status": null
+        },
+        {
+          "key": "dso",
+          "current": null,
+          "prior": null,
+          "trend": null,
+          "good": 30,
+          "watch": 45,
+          "status": null
+        },
+        {
+          "key": "ccc",
+          "current": null,
+          "prior": null,
+          "trend": null,
+          "good": 45,
+          "watch": 75,
+          "status": null
+        }
+      ],
+      "counts": { "good": 7, "watch": 0, "weak": 0 }
+    },
+    "investor": {
+      "figures": {
+        "prior": {
+          "revenue": 0,
+          "cogs": 0,
+          "opex": 0,
+          "interest": 0,
+          "otherIncome": 0,
+          "tax": 0,
+          "cash": 0,
+          "receivables": 0,
+          "inventory": 0,
+          "otherCurrentAssets": 0,
+          "fixedAssets": 0,
+          "otherLongTermAssets": 0,
+          "payables": 0,
+          "shortTermDebt": 0,
+          "otherCurrentLiabilities": 0,
+          "longTermDebt": 0,
+          "otherLongTermLiabilities": 0,
+          "equity": 0,
+          "grossProfit": 0,
+          "ebit": 0,
+          "ebt": 0,
+          "netIncome": 0,
+          "totalCurrentAssets": 0,
+          "totalAssets": 0,
+          "totalCurrentLiabilities": 0,
+          "totalLiabilities": 0,
+          "totalLiabilitiesAndEquity": 0
+        },
+        "current": {
+          "revenue": 200000,
+          "cogs": 80000,
+          "opex": 90000,
+          "interest": 0,
+          "otherIncome": 0,
+          "tax": 9000,
+          "cash": 40000,
+          "receivables": 0,
+          "inventory": 20000,
+          "otherCurrentAssets": 0,
+          "fixedAssets": 30000,
+          "otherLongTermAssets": 0,
+          "payables": 10000,
+          "shortTermDebt": 0,
+          "otherCurrentLiabilities": 0,
+          "longTermDebt": 0,
+          "otherLongTermLiabilities": 0,
+          "equity": 80000,
+          "grossProfit": 120000,
+          "ebit": 30000,
+          "ebt": 30000,
+          "netIncome": 21000,
+          "totalCurrentAssets": 60000,
+          "totalAssets": 90000,
+          "totalCurrentLiabilities": 10000,
+          "totalLiabilities": 10000,
+          "totalLiabilitiesAndEquity": 90000
+        }
+      },
+      "balance": { "prior": "Enter data", "current": "OK" },
+      "difference": { "prior": 0, "current": 0 },
+      "estimatedEquity": { "prior": 0, "current": 80000 },
+      "dataCheck": "waiting",
+      "ratios": {
+        "prior": {
+          "currentRatio": null,
+          "quickRatio": null,
+          "cashRatio": null,
+          "workingCapital": 0,
+          "grossMargin": null,
+          "operatingMargin": null,
+          "netMargin": null,
+          "roa": null,
+          "roe": null,
+          "debtToEquity": null,
+          "debtToAssets": null,
+          "liabilitiesToEquity": null,
+          "interestCoverage": null,
+          "assetTurnover": null,
+          "inventoryTurnover": null,
+          "dio": null,
+          "receivablesTurnover": null,
+          "dso": null,
+          "payablesTurnover": null,
+          "dpo": null,
+          "ccc": null
+        },
+        "current": {
+          "currentRatio": 6,
+          "quickRatio": 4,
+          "cashRatio": 4,
+          "workingCapital": 50000,
+          "grossMargin": 0.6,
+          "operatingMargin": 0.15,
+          "netMargin": 0.105,
+          "roa": 0.233333333333333,
+          "roe": 0.2625,
+          "debtToEquity": 0,
+          "debtToAssets": 0,
+          "liabilitiesToEquity": 0.125,
+          "interestCoverage": null,
+          "assetTurnover": 2.22222222222222,
+          "inventoryTurnover": 4,
+          "dio": 91.25,
+          "receivablesTurnover": null,
+          "dso": null,
+          "payablesTurnover": 8,
+          "dpo": 45.625,
+          "ccc": null
+        }
+      },
+      "dashboard": [
+        {
+          "key": "currentRatio",
+          "current": 6,
+          "prior": null,
+          "trend": null,
+          "good": 1.5,
+          "watch": 1,
+          "status": "good"
+        },
+        {
+          "key": "quickRatio",
+          "current": 4,
+          "prior": null,
+          "trend": null,
+          "good": 1,
+          "watch": 0.7,
+          "status": "good"
+        },
+        {
+          "key": "grossMargin",
+          "current": 0.6,
+          "prior": null,
+          "trend": null,
+          "good": 0.4,
+          "watch": 0.25,
+          "status": "good"
+        },
+        {
+          "key": "netMargin",
+          "current": 0.105,
+          "prior": null,
+          "trend": null,
+          "good": 0.1,
+          "watch": 0.05,
+          "status": "good"
+        },
+        {
+          "key": "roa",
+          "current": 0.233333333333333,
+          "prior": null,
+          "trend": null,
+          "good": 0.05,
+          "watch": 0.02,
+          "status": "good"
+        },
+        {
+          "key": "roe",
+          "current": 0.2625,
+          "prior": null,
+          "trend": null,
+          "good": 0.15,
+          "watch": 0.08,
+          "status": "good"
+        },
+        {
+          "key": "debtToEquity",
+          "current": 0,
+          "prior": null,
+          "trend": null,
+          "good": 1,
+          "watch": 2,
+          "status": "good"
+        },
+        {
+          "key": "interestCoverage",
+          "current": null,
+          "prior": null,
+          "trend": null,
+          "good": 3,
+          "watch": 1.5,
+          "status": null
+        },
+        {
+          "key": "dso",
+          "current": null,
+          "prior": null,
+          "trend": null,
+          "good": 30,
+          "watch": 45,
+          "status": null
+        },
+        {
+          "key": "ccc",
+          "current": null,
+          "prior": null,
+          "trend": null,
+          "good": 45,
+          "watch": 75,
+          "status": null
+        }
+      ],
+      "counts": { "good": 7, "watch": 0, "weak": 0 },
+      "investor": {
+        "valuation": {
+          "impliedValue": 120000,
+          "priceToEarnings": 5.71428571428571,
+          "priceToSales": 0.6,
+          "priceToBook": 1.5,
+          "earningsYield": 0.175,
+          "shareOfProfit": 5250,
+          "paybackYears": 5.71428571428571
+        },
+        "scenario": [
+          {
+            "year": 0,
+            "profit": 21000,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": -30000
+          },
+          {
+            "year": 1,
+            "profit": 25200,
+            "dividends": 3150,
+            "sale": 0,
+            "cashFlow": 3150
+          },
+          {
+            "year": 2,
+            "profit": 30240,
+            "dividends": 3780,
+            "sale": 0,
+            "cashFlow": 3780
+          },
+          {
+            "year": 3,
+            "profit": 36288,
+            "dividends": 4536,
+            "sale": 0,
+            "cashFlow": 4536
+          },
+          {
+            "year": 4,
+            "profit": 43545.6,
+            "dividends": 5443.2,
+            "sale": 0,
+            "cashFlow": 5443.2
+          },
+          {
+            "year": 5,
+            "profit": 52254.72,
+            "dividends": 6531.84,
+            "sale": 52254.72,
+            "cashFlow": 58786.56
+          }
+        ],
+        "results": {
+          "totalBack": 75695.76,
+          "profit": 45695.76,
+          "moneyMultiple": 2.523192,
+          "irr": 0.237344004945255,
+          "verdict": null
+        },
+        "scorecard": [
+          {
+            "key": "salesGrowth",
+            "current": null,
+            "prior": null,
+            "trend": null,
+            "good": 0.1,
+            "watch": 0,
+            "status": null
+          },
+          {
+            "key": "netProfitGrowth",
+            "current": null,
+            "prior": null,
+            "trend": null,
+            "good": 0.1,
+            "watch": 0,
+            "status": null
+          },
+          {
+            "key": "operatingMargin",
+            "current": 0.15,
+            "prior": null,
+            "trend": null,
+            "good": 0.15,
+            "watch": 0.08,
+            "status": "good"
+          },
+          {
+            "key": "roe",
+            "current": 0.2625,
+            "prior": null,
+            "trend": null,
+            "good": 0.15,
+            "watch": 0.08,
+            "status": "good"
+          },
+          {
+            "key": "currentRatio",
+            "current": 6,
+            "prior": null,
+            "trend": null,
+            "good": 1.5,
+            "watch": 1,
+            "status": "good"
+          },
+          {
+            "key": "cashCover",
+            "current": 2.82352941176471,
+            "prior": null,
+            "trend": null,
+            "good": 6,
+            "watch": 3,
+            "status": "weak"
+          },
+          {
+            "key": "debtToEquity",
+            "current": 0,
+            "prior": null,
+            "trend": null,
+            "good": 1,
+            "watch": 2,
+            "status": "good"
+          },
+          {
+            "key": "interestCoverage",
+            "current": null,
+            "prior": null,
+            "trend": null,
+            "good": 3,
+            "watch": 1.5,
+            "status": null
+          },
+          {
+            "key": "netDebtToEbit",
+            "current": -1.33333333333333,
+            "prior": null,
+            "trend": null,
+            "good": 2,
+            "watch": 4,
+            "status": "good"
+          }
+        ],
+        "counts": { "good": 5, "watch": 0, "weak": 1 }
+      },
+      "tax": {
+        "prior": {
+          "revenue": 0,
+          "cogs": 0,
+          "opex": 0,
+          "interest": 0,
+          "otherIncome": 0,
+          "profitBeforeTax": 0,
+          "taxExpense": 0,
+          "taxShare": null
+        },
+        "current": {
+          "revenue": 200000,
+          "cogs": 80000,
+          "opex": 90000,
+          "interest": 0,
+          "otherIncome": 0,
+          "profitBeforeTax": 30000,
+          "taxExpense": 9000,
+          "taxShare": 0.3
+        },
+        "estimatedTax": 9000,
+        "stillToSetAside": 9000,
+        "monthlySetAside": null
+      }
+    }
+  },
+  {
+    "name": "unbalanced-custom-benchmarks",
+    "inputs": {
+      "prior": {
+        "revenue": 850000,
+        "cogs": 510000,
+        "opex": 230000,
+        "interest": 18000,
+        "otherIncome": 0,
+        "tax": 27600,
+        "cash": 45000,
+        "receivables": 70000,
+        "inventory": 90000,
+        "otherCurrentAssets": 10000,
+        "fixedAssets": 300000,
+        "otherLongTermAssets": 0,
+        "payables": 55000,
+        "shortTermDebt": 40000,
+        "otherCurrentLiabilities": 15000,
+        "longTermDebt": 120000,
+        "otherLongTermLiabilities": 0,
+        "equity": 285000
+      },
+      "current": {
+        "revenue": 1020000,
+        "cogs": 600000,
+        "opex": 262000,
+        "interest": 22000,
+        "otherIncome": 5000,
+        "tax": 42300,
+        "cash": 60000,
+        "receivables": 95000,
+        "inventory": 110000,
+        "otherCurrentAssets": 12000,
+        "fixedAssets": 340000,
+        "otherLongTermAssets": 20000,
+        "payables": 68000,
+        "shortTermDebt": 45000,
+        "otherCurrentLiabilities": 18000,
+        "longTermDebt": 140000,
+        "otherLongTermLiabilities": 0,
+        "equity": 361000
+      }
+    },
+    "deal": {
+      "amount": 400000,
+      "share": 0.35,
+      "years": 1,
+      "growth": 0,
+      "payout": 1,
+      "exitMultiple": 2,
+      "targetReturn": 0.15
+    },
+    "tax": { "rate": 0.275, "alreadyPaid": 50000, "monthsLeft": 4 },
+    "dashBenchmarks": {
+      "grossMargin": [0.5, 0.3],
+      "dso": [20, 30],
+      "currentRatio": [2, 1.6]
+    },
+    "scoreBenchmarks": { "cashCover": [0.5, 0.25], "salesGrowth": [0.25, 0.1] },
+    "business": {
+      "figures": {
+        "prior": {
+          "revenue": 850000,
+          "cogs": 510000,
+          "opex": 230000,
+          "interest": 18000,
+          "otherIncome": 0,
+          "tax": 27600,
+          "cash": 45000,
+          "receivables": 70000,
+          "inventory": 90000,
+          "otherCurrentAssets": 10000,
+          "fixedAssets": 300000,
+          "otherLongTermAssets": 0,
+          "payables": 55000,
+          "shortTermDebt": 40000,
+          "otherCurrentLiabilities": 15000,
+          "longTermDebt": 120000,
+          "otherLongTermLiabilities": 0,
+          "equity": 285000,
+          "grossProfit": 340000,
+          "ebit": 110000,
+          "ebt": 92000,
+          "netIncome": 64400,
+          "totalCurrentAssets": 215000,
+          "totalAssets": 515000,
+          "totalCurrentLiabilities": 110000,
+          "totalLiabilities": 230000,
+          "totalLiabilitiesAndEquity": 515000
+        },
+        "current": {
+          "revenue": 1020000,
+          "cogs": 600000,
+          "opex": 262000,
+          "interest": 22000,
+          "otherIncome": 5000,
+          "tax": 42300,
+          "cash": 60000,
+          "receivables": 95000,
+          "inventory": 110000,
+          "otherCurrentAssets": 12000,
+          "fixedAssets": 340000,
+          "otherLongTermAssets": 20000,
+          "payables": 68000,
+          "shortTermDebt": 45000,
+          "otherCurrentLiabilities": 18000,
+          "longTermDebt": 140000,
+          "otherLongTermLiabilities": 0,
+          "equity": 361000,
+          "grossProfit": 420000,
+          "ebit": 158000,
+          "ebt": 141000,
+          "netIncome": 98700,
+          "totalCurrentAssets": 277000,
+          "totalAssets": 637000,
+          "totalCurrentLiabilities": 131000,
+          "totalLiabilities": 271000,
+          "totalLiabilitiesAndEquity": 632000
+        }
+      },
+      "balance": { "prior": "OK", "current": "CHECK" },
+      "ratios": {
+        "prior": {
+          "currentRatio": 1.95454545454545,
+          "quickRatio": 1.13636363636364,
+          "cashRatio": 0.409090909090909,
+          "workingCapital": 105000,
+          "grossMargin": 0.4,
+          "operatingMargin": 0.129411764705882,
+          "netMargin": 0.0757647058823529,
+          "roa": 0.12504854368932,
+          "roe": 0.225964912280702,
+          "debtToEquity": 0.56140350877193,
+          "debtToAssets": 0.310679611650485,
+          "liabilitiesToEquity": 0.807017543859649,
+          "interestCoverage": 6.11111111111111,
+          "assetTurnover": 1.6504854368932,
+          "inventoryTurnover": 5.66666666666667,
+          "dio": 64.4117647058824,
+          "receivablesTurnover": 12.1428571428571,
+          "dso": 30.0588235294118,
+          "payablesTurnover": 9.27272727272727,
+          "dpo": 39.3627450980392,
+          "ccc": 55.1078431372549
+        },
+        "current": {
+          "currentRatio": 2.11450381679389,
+          "quickRatio": 1.27480916030534,
+          "cashRatio": 0.458015267175573,
+          "workingCapital": 146000,
+          "grossMargin": 0.411764705882353,
+          "operatingMargin": 0.154901960784314,
+          "netMargin": 0.096764705882353,
+          "roa": 0.154945054945055,
+          "roe": 0.273407202216066,
+          "debtToEquity": 0.512465373961219,
+          "debtToAssets": 0.290423861852433,
+          "liabilitiesToEquity": 0.750692520775623,
+          "interestCoverage": 7.18181818181818,
+          "assetTurnover": 1.60125588697017,
+          "inventoryTurnover": 5.45454545454545,
+          "dio": 66.9166666666667,
+          "receivablesTurnover": 10.7368421052632,
+          "dso": 33.9950980392157,
+          "payablesTurnover": 8.82352941176471,
+          "dpo": 41.3666666666667,
+          "ccc": 59.5450980392157
+        }
+      },
+      "dashboard": [
+        {
+          "key": "currentRatio",
+          "current": 2.11450381679389,
+          "prior": 1.95454545454545,
+          "trend": "improving",
+          "good": 2,
+          "watch": 1.6,
+          "status": "good"
+        },
+        {
+          "key": "quickRatio",
+          "current": 1.27480916030534,
+          "prior": 1.13636363636364,
+          "trend": "improving",
+          "good": 1,
+          "watch": 0.7,
+          "status": "good"
+        },
+        {
+          "key": "grossMargin",
+          "current": 0.411764705882353,
+          "prior": 0.4,
+          "trend": "improving",
+          "good": 0.5,
+          "watch": 0.3,
+          "status": "watch"
+        },
+        {
+          "key": "netMargin",
+          "current": 0.096764705882353,
+          "prior": 0.0757647058823529,
+          "trend": "improving",
+          "good": 0.1,
+          "watch": 0.05,
+          "status": "watch"
+        },
+        {
+          "key": "roa",
+          "current": 0.154945054945055,
+          "prior": 0.12504854368932,
+          "trend": "improving",
+          "good": 0.05,
+          "watch": 0.02,
+          "status": "good"
+        },
+        {
+          "key": "roe",
+          "current": 0.273407202216066,
+          "prior": 0.225964912280702,
+          "trend": "improving",
+          "good": 0.15,
+          "watch": 0.08,
+          "status": "good"
+        },
+        {
+          "key": "debtToEquity",
+          "current": 0.512465373961219,
+          "prior": 0.56140350877193,
+          "trend": "improving",
+          "good": 1,
+          "watch": 2,
+          "status": "good"
+        },
+        {
+          "key": "interestCoverage",
+          "current": 7.18181818181818,
+          "prior": 6.11111111111111,
+          "trend": "improving",
+          "good": 3,
+          "watch": 1.5,
+          "status": "good"
+        },
+        {
+          "key": "dso",
+          "current": 33.9950980392157,
+          "prior": 30.0588235294118,
+          "trend": "declining",
+          "good": 20,
+          "watch": 30,
+          "status": "weak"
+        },
+        {
+          "key": "ccc",
+          "current": 59.5450980392157,
+          "prior": 55.1078431372549,
+          "trend": "declining",
+          "good": 45,
+          "watch": 75,
+          "status": "watch"
+        }
+      ],
+      "counts": { "good": 6, "watch": 3, "weak": 1 }
+    },
+    "investor": {
+      "figures": {
+        "prior": {
+          "revenue": 850000,
+          "cogs": 510000,
+          "opex": 230000,
+          "interest": 18000,
+          "otherIncome": 0,
+          "tax": 27600,
+          "cash": 45000,
+          "receivables": 70000,
+          "inventory": 90000,
+          "otherCurrentAssets": 10000,
+          "fixedAssets": 300000,
+          "otherLongTermAssets": 0,
+          "payables": 55000,
+          "shortTermDebt": 40000,
+          "otherCurrentLiabilities": 15000,
+          "longTermDebt": 120000,
+          "otherLongTermLiabilities": 0,
+          "equity": 285000,
+          "grossProfit": 340000,
+          "ebit": 110000,
+          "ebt": 92000,
+          "netIncome": 64400,
+          "totalCurrentAssets": 215000,
+          "totalAssets": 515000,
+          "totalCurrentLiabilities": 110000,
+          "totalLiabilities": 230000,
+          "totalLiabilitiesAndEquity": 515000
+        },
+        "current": {
+          "revenue": 1020000,
+          "cogs": 600000,
+          "opex": 262000,
+          "interest": 22000,
+          "otherIncome": 5000,
+          "tax": 42300,
+          "cash": 60000,
+          "receivables": 95000,
+          "inventory": 110000,
+          "otherCurrentAssets": 12000,
+          "fixedAssets": 340000,
+          "otherLongTermAssets": 20000,
+          "payables": 68000,
+          "shortTermDebt": 45000,
+          "otherCurrentLiabilities": 18000,
+          "longTermDebt": 140000,
+          "otherLongTermLiabilities": 0,
+          "equity": 361000,
+          "grossProfit": 420000,
+          "ebit": 158000,
+          "ebt": 141000,
+          "netIncome": 98700,
+          "totalCurrentAssets": 277000,
+          "totalAssets": 637000,
+          "totalCurrentLiabilities": 131000,
+          "totalLiabilities": 271000,
+          "totalLiabilitiesAndEquity": 632000
+        }
+      },
+      "balance": { "prior": "OK", "current": "CHECK" },
+      "difference": { "prior": 0, "current": 5000 },
+      "estimatedEquity": { "prior": 285000, "current": 366000 },
+      "dataCheck": "check",
+      "ratios": {
+        "prior": {
+          "currentRatio": 1.95454545454545,
+          "quickRatio": 1.13636363636364,
+          "cashRatio": 0.409090909090909,
+          "workingCapital": 105000,
+          "grossMargin": 0.4,
+          "operatingMargin": 0.129411764705882,
+          "netMargin": 0.0757647058823529,
+          "roa": 0.12504854368932,
+          "roe": 0.225964912280702,
+          "debtToEquity": 0.56140350877193,
+          "debtToAssets": 0.310679611650485,
+          "liabilitiesToEquity": 0.807017543859649,
+          "interestCoverage": 6.11111111111111,
+          "assetTurnover": 1.6504854368932,
+          "inventoryTurnover": 5.66666666666667,
+          "dio": 64.4117647058824,
+          "receivablesTurnover": 12.1428571428571,
+          "dso": 30.0588235294118,
+          "payablesTurnover": 9.27272727272727,
+          "dpo": 39.3627450980392,
+          "ccc": 55.1078431372549
+        },
+        "current": {
+          "currentRatio": 2.11450381679389,
+          "quickRatio": 1.27480916030534,
+          "cashRatio": 0.458015267175573,
+          "workingCapital": 146000,
+          "grossMargin": 0.411764705882353,
+          "operatingMargin": 0.154901960784314,
+          "netMargin": 0.096764705882353,
+          "roa": 0.154945054945055,
+          "roe": 0.273407202216066,
+          "debtToEquity": 0.512465373961219,
+          "debtToAssets": 0.290423861852433,
+          "liabilitiesToEquity": 0.750692520775623,
+          "interestCoverage": 7.18181818181818,
+          "assetTurnover": 1.60125588697017,
+          "inventoryTurnover": 5.45454545454545,
+          "dio": 66.9166666666667,
+          "receivablesTurnover": 10.7368421052632,
+          "dso": 33.9950980392157,
+          "payablesTurnover": 8.82352941176471,
+          "dpo": 41.3666666666667,
+          "ccc": 59.5450980392157
+        }
+      },
+      "dashboard": [
+        {
+          "key": "currentRatio",
+          "current": 2.11450381679389,
+          "prior": 1.95454545454545,
+          "trend": "improving",
+          "good": 2,
+          "watch": 1.6,
+          "status": "good"
+        },
+        {
+          "key": "quickRatio",
+          "current": 1.27480916030534,
+          "prior": 1.13636363636364,
+          "trend": "improving",
+          "good": 1,
+          "watch": 0.7,
+          "status": "good"
+        },
+        {
+          "key": "grossMargin",
+          "current": 0.411764705882353,
+          "prior": 0.4,
+          "trend": "improving",
+          "good": 0.5,
+          "watch": 0.3,
+          "status": "watch"
+        },
+        {
+          "key": "netMargin",
+          "current": 0.096764705882353,
+          "prior": 0.0757647058823529,
+          "trend": "improving",
+          "good": 0.1,
+          "watch": 0.05,
+          "status": "watch"
+        },
+        {
+          "key": "roa",
+          "current": 0.154945054945055,
+          "prior": 0.12504854368932,
+          "trend": "improving",
+          "good": 0.05,
+          "watch": 0.02,
+          "status": "good"
+        },
+        {
+          "key": "roe",
+          "current": 0.273407202216066,
+          "prior": 0.225964912280702,
+          "trend": "improving",
+          "good": 0.15,
+          "watch": 0.08,
+          "status": "good"
+        },
+        {
+          "key": "debtToEquity",
+          "current": 0.512465373961219,
+          "prior": 0.56140350877193,
+          "trend": "improving",
+          "good": 1,
+          "watch": 2,
+          "status": "good"
+        },
+        {
+          "key": "interestCoverage",
+          "current": 7.18181818181818,
+          "prior": 6.11111111111111,
+          "trend": "improving",
+          "good": 3,
+          "watch": 1.5,
+          "status": "good"
+        },
+        {
+          "key": "dso",
+          "current": 33.9950980392157,
+          "prior": 30.0588235294118,
+          "trend": "declining",
+          "good": 20,
+          "watch": 30,
+          "status": "weak"
+        },
+        {
+          "key": "ccc",
+          "current": 59.5450980392157,
+          "prior": 55.1078431372549,
+          "trend": "declining",
+          "good": 45,
+          "watch": 75,
+          "status": "watch"
+        }
+      ],
+      "counts": { "good": 6, "watch": 3, "weak": 1 },
+      "investor": {
+        "valuation": {
+          "impliedValue": 1142857.14285714,
+          "priceToEarnings": 11.5790997249964,
+          "priceToSales": 1.12044817927171,
+          "priceToBook": 3.16580925999209,
+          "earningsYield": 0.0863625,
+          "shareOfProfit": 34545,
+          "paybackYears": 11.5790997249964
+        },
+        "scenario": [
+          {
+            "year": 0,
+            "profit": 98700,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": -400000
+          },
+          {
+            "year": 1,
+            "profit": 98700,
+            "dividends": 34545,
+            "sale": 69090,
+            "cashFlow": 103635
+          },
+          {
+            "year": 2,
+            "profit": 98700,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": 0
+          },
+          {
+            "year": 3,
+            "profit": 98700,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": 0
+          },
+          {
+            "year": 4,
+            "profit": 98700,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": 0
+          },
+          {
+            "year": 5,
+            "profit": 98700,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": 0
+          }
+        ],
+        "results": {
+          "totalBack": 103635,
+          "profit": -296365,
+          "moneyMultiple": 0.2590875,
+          "irr": null,
+          "verdict": null
+        },
+        "scorecard": [
+          {
+            "key": "salesGrowth",
+            "current": 0.2,
+            "prior": null,
+            "trend": null,
+            "good": 0.25,
+            "watch": 0.1,
+            "status": "watch"
+          },
+          {
+            "key": "netProfitGrowth",
+            "current": 0.532608695652174,
+            "prior": null,
+            "trend": null,
+            "good": 0.1,
+            "watch": 0,
+            "status": "good"
+          },
+          {
+            "key": "operatingMargin",
+            "current": 0.154901960784314,
+            "prior": 0.129411764705882,
+            "trend": "improving",
+            "good": 0.15,
+            "watch": 0.08,
+            "status": "good"
+          },
+          {
+            "key": "roe",
+            "current": 0.273407202216066,
+            "prior": 0.225964912280702,
+            "trend": "improving",
+            "good": 0.15,
+            "watch": 0.08,
+            "status": "good"
+          },
+          {
+            "key": "currentRatio",
+            "current": 2.11450381679389,
+            "prior": 1.95454545454545,
+            "trend": "improving",
+            "good": 1.5,
+            "watch": 1,
+            "status": "good"
+          },
+          {
+            "key": "cashCover",
+            "current": 0.835266821345708,
+            "prior": 0.72972972972973,
+            "trend": "improving",
+            "good": 0.5,
+            "watch": 0.25,
+            "status": "good"
+          },
+          {
+            "key": "debtToEquity",
+            "current": 0.512465373961219,
+            "prior": 0.56140350877193,
+            "trend": "improving",
+            "good": 1,
+            "watch": 2,
+            "status": "good"
+          },
+          {
+            "key": "interestCoverage",
+            "current": 7.18181818181818,
+            "prior": 6.11111111111111,
+            "trend": "improving",
+            "good": 3,
+            "watch": 1.5,
+            "status": "good"
+          },
+          {
+            "key": "netDebtToEbit",
+            "current": 0.791139240506329,
+            "prior": 1.04545454545455,
+            "trend": "improving",
+            "good": 2,
+            "watch": 4,
+            "status": "good"
+          }
+        ],
+        "counts": { "good": 8, "watch": 1, "weak": 0 }
+      },
+      "tax": {
+        "prior": {
+          "revenue": 850000,
+          "cogs": 510000,
+          "opex": 230000,
+          "interest": 18000,
+          "otherIncome": 0,
+          "profitBeforeTax": 92000,
+          "taxExpense": 27600,
+          "taxShare": 0.3
+        },
+        "current": {
+          "revenue": 1020000,
+          "cogs": 600000,
+          "opex": 262000,
+          "interest": 22000,
+          "otherIncome": 5000,
+          "profitBeforeTax": 141000,
+          "taxExpense": 42300,
+          "taxShare": 0.3
+        },
+        "estimatedTax": 38775,
+        "stillToSetAside": 0,
+        "monthlySetAside": 0
+      }
+    }
+  },
+  {
+    "name": "flat",
+    "inputs": {
+      "prior": {
+        "revenue": 500000,
+        "cogs": 300000,
+        "opex": 150000,
+        "interest": 10000,
+        "otherIncome": 0,
+        "tax": 12000,
+        "cash": 20000,
+        "receivables": 40000,
+        "inventory": 50000,
+        "otherCurrentAssets": 5000,
+        "fixedAssets": 100000,
+        "otherLongTermAssets": 0,
+        "payables": 30000,
+        "shortTermDebt": 20000,
+        "otherCurrentLiabilities": 10000,
+        "longTermDebt": 50000,
+        "otherLongTermLiabilities": 0,
+        "equity": 105000
+      },
+      "current": {
+        "revenue": 500000,
+        "cogs": 300000,
+        "opex": 150000,
+        "interest": 10000,
+        "otherIncome": 0,
+        "tax": 12000,
+        "cash": 20000,
+        "receivables": 40000,
+        "inventory": 50000,
+        "otherCurrentAssets": 5000,
+        "fixedAssets": 100000,
+        "otherLongTermAssets": 0,
+        "payables": 30000,
+        "shortTermDebt": 20000,
+        "otherCurrentLiabilities": 10000,
+        "longTermDebt": 50000,
+        "otherLongTermLiabilities": 0,
+        "equity": 105000
+      }
+    },
+    "deal": {
+      "amount": 20000,
+      "share": 1,
+      "years": 3,
+      "growth": 0.05,
+      "payout": 0.25,
+      "exitMultiple": 0,
+      "targetReturn": 0.1
+    },
+    "tax": { "rate": 0, "alreadyPaid": 0, "monthsLeft": 12 },
+    "dashBenchmarks": {},
+    "scoreBenchmarks": {},
+    "business": {
+      "figures": {
+        "prior": {
+          "revenue": 500000,
+          "cogs": 300000,
+          "opex": 150000,
+          "interest": 10000,
+          "otherIncome": 0,
+          "tax": 12000,
+          "cash": 20000,
+          "receivables": 40000,
+          "inventory": 50000,
+          "otherCurrentAssets": 5000,
+          "fixedAssets": 100000,
+          "otherLongTermAssets": 0,
+          "payables": 30000,
+          "shortTermDebt": 20000,
+          "otherCurrentLiabilities": 10000,
+          "longTermDebt": 50000,
+          "otherLongTermLiabilities": 0,
+          "equity": 105000,
+          "grossProfit": 200000,
+          "ebit": 50000,
+          "ebt": 40000,
+          "netIncome": 28000,
+          "totalCurrentAssets": 115000,
+          "totalAssets": 215000,
+          "totalCurrentLiabilities": 60000,
+          "totalLiabilities": 110000,
+          "totalLiabilitiesAndEquity": 215000
+        },
+        "current": {
+          "revenue": 500000,
+          "cogs": 300000,
+          "opex": 150000,
+          "interest": 10000,
+          "otherIncome": 0,
+          "tax": 12000,
+          "cash": 20000,
+          "receivables": 40000,
+          "inventory": 50000,
+          "otherCurrentAssets": 5000,
+          "fixedAssets": 100000,
+          "otherLongTermAssets": 0,
+          "payables": 30000,
+          "shortTermDebt": 20000,
+          "otherCurrentLiabilities": 10000,
+          "longTermDebt": 50000,
+          "otherLongTermLiabilities": 0,
+          "equity": 105000,
+          "grossProfit": 200000,
+          "ebit": 50000,
+          "ebt": 40000,
+          "netIncome": 28000,
+          "totalCurrentAssets": 115000,
+          "totalAssets": 215000,
+          "totalCurrentLiabilities": 60000,
+          "totalLiabilities": 110000,
+          "totalLiabilitiesAndEquity": 215000
+        }
+      },
+      "balance": { "prior": "OK", "current": "OK" },
+      "ratios": {
+        "prior": {
+          "currentRatio": 1.91666666666667,
+          "quickRatio": 1.08333333333333,
+          "cashRatio": 0.333333333333333,
+          "workingCapital": 55000,
+          "grossMargin": 0.4,
+          "operatingMargin": 0.1,
+          "netMargin": 0.056,
+          "roa": 0.130232558139535,
+          "roe": 0.266666666666667,
+          "debtToEquity": 0.666666666666667,
+          "debtToAssets": 0.325581395348837,
+          "liabilitiesToEquity": 1.04761904761905,
+          "interestCoverage": 5,
+          "assetTurnover": 2.32558139534884,
+          "inventoryTurnover": 6,
+          "dio": 60.8333333333333,
+          "receivablesTurnover": 12.5,
+          "dso": 29.2,
+          "payablesTurnover": 10,
+          "dpo": 36.5,
+          "ccc": 53.5333333333333
+        },
+        "current": {
+          "currentRatio": 1.91666666666667,
+          "quickRatio": 1.08333333333333,
+          "cashRatio": 0.333333333333333,
+          "workingCapital": 55000,
+          "grossMargin": 0.4,
+          "operatingMargin": 0.1,
+          "netMargin": 0.056,
+          "roa": 0.130232558139535,
+          "roe": 0.266666666666667,
+          "debtToEquity": 0.666666666666667,
+          "debtToAssets": 0.325581395348837,
+          "liabilitiesToEquity": 1.04761904761905,
+          "interestCoverage": 5,
+          "assetTurnover": 2.32558139534884,
+          "inventoryTurnover": 6,
+          "dio": 60.8333333333333,
+          "receivablesTurnover": 12.5,
+          "dso": 29.2,
+          "payablesTurnover": 10,
+          "dpo": 36.5,
+          "ccc": 53.5333333333333
+        }
+      },
+      "dashboard": [
+        {
+          "key": "currentRatio",
+          "current": 1.91666666666667,
+          "prior": 1.91666666666667,
+          "trend": "flat",
+          "good": 1.5,
+          "watch": 1,
+          "status": "good"
+        },
+        {
+          "key": "quickRatio",
+          "current": 1.08333333333333,
+          "prior": 1.08333333333333,
+          "trend": "flat",
+          "good": 1,
+          "watch": 0.7,
+          "status": "good"
+        },
+        {
+          "key": "grossMargin",
+          "current": 0.4,
+          "prior": 0.4,
+          "trend": "flat",
+          "good": 0.4,
+          "watch": 0.25,
+          "status": "good"
+        },
+        {
+          "key": "netMargin",
+          "current": 0.056,
+          "prior": 0.056,
+          "trend": "flat",
+          "good": 0.1,
+          "watch": 0.05,
+          "status": "watch"
+        },
+        {
+          "key": "roa",
+          "current": 0.130232558139535,
+          "prior": 0.130232558139535,
+          "trend": "flat",
+          "good": 0.05,
+          "watch": 0.02,
+          "status": "good"
+        },
+        {
+          "key": "roe",
+          "current": 0.266666666666667,
+          "prior": 0.266666666666667,
+          "trend": "flat",
+          "good": 0.15,
+          "watch": 0.08,
+          "status": "good"
+        },
+        {
+          "key": "debtToEquity",
+          "current": 0.666666666666667,
+          "prior": 0.666666666666667,
+          "trend": "flat",
+          "good": 1,
+          "watch": 2,
+          "status": "good"
+        },
+        {
+          "key": "interestCoverage",
+          "current": 5,
+          "prior": 5,
+          "trend": "flat",
+          "good": 3,
+          "watch": 1.5,
+          "status": "good"
+        },
+        {
+          "key": "dso",
+          "current": 29.2,
+          "prior": 29.2,
+          "trend": "flat",
+          "good": 30,
+          "watch": 45,
+          "status": "good"
+        },
+        {
+          "key": "ccc",
+          "current": 53.5333333333333,
+          "prior": 53.5333333333333,
+          "trend": "flat",
+          "good": 45,
+          "watch": 75,
+          "status": "watch"
+        }
+      ],
+      "counts": { "good": 8, "watch": 2, "weak": 0 }
+    },
+    "investor": {
+      "figures": {
+        "prior": {
+          "revenue": 500000,
+          "cogs": 300000,
+          "opex": 150000,
+          "interest": 10000,
+          "otherIncome": 0,
+          "tax": 12000,
+          "cash": 20000,
+          "receivables": 40000,
+          "inventory": 50000,
+          "otherCurrentAssets": 5000,
+          "fixedAssets": 100000,
+          "otherLongTermAssets": 0,
+          "payables": 30000,
+          "shortTermDebt": 20000,
+          "otherCurrentLiabilities": 10000,
+          "longTermDebt": 50000,
+          "otherLongTermLiabilities": 0,
+          "equity": 105000,
+          "grossProfit": 200000,
+          "ebit": 50000,
+          "ebt": 40000,
+          "netIncome": 28000,
+          "totalCurrentAssets": 115000,
+          "totalAssets": 215000,
+          "totalCurrentLiabilities": 60000,
+          "totalLiabilities": 110000,
+          "totalLiabilitiesAndEquity": 215000
+        },
+        "current": {
+          "revenue": 500000,
+          "cogs": 300000,
+          "opex": 150000,
+          "interest": 10000,
+          "otherIncome": 0,
+          "tax": 12000,
+          "cash": 20000,
+          "receivables": 40000,
+          "inventory": 50000,
+          "otherCurrentAssets": 5000,
+          "fixedAssets": 100000,
+          "otherLongTermAssets": 0,
+          "payables": 30000,
+          "shortTermDebt": 20000,
+          "otherCurrentLiabilities": 10000,
+          "longTermDebt": 50000,
+          "otherLongTermLiabilities": 0,
+          "equity": 105000,
+          "grossProfit": 200000,
+          "ebit": 50000,
+          "ebt": 40000,
+          "netIncome": 28000,
+          "totalCurrentAssets": 115000,
+          "totalAssets": 215000,
+          "totalCurrentLiabilities": 60000,
+          "totalLiabilities": 110000,
+          "totalLiabilitiesAndEquity": 215000
+        }
+      },
+      "balance": { "prior": "OK", "current": "OK" },
+      "difference": { "prior": 0, "current": 0 },
+      "estimatedEquity": { "prior": 105000, "current": 105000 },
+      "dataCheck": "passed",
+      "ratios": {
+        "prior": {
+          "currentRatio": 1.91666666666667,
+          "quickRatio": 1.08333333333333,
+          "cashRatio": 0.333333333333333,
+          "workingCapital": 55000,
+          "grossMargin": 0.4,
+          "operatingMargin": 0.1,
+          "netMargin": 0.056,
+          "roa": 0.130232558139535,
+          "roe": 0.266666666666667,
+          "debtToEquity": 0.666666666666667,
+          "debtToAssets": 0.325581395348837,
+          "liabilitiesToEquity": 1.04761904761905,
+          "interestCoverage": 5,
+          "assetTurnover": 2.32558139534884,
+          "inventoryTurnover": 6,
+          "dio": 60.8333333333333,
+          "receivablesTurnover": 12.5,
+          "dso": 29.2,
+          "payablesTurnover": 10,
+          "dpo": 36.5,
+          "ccc": 53.5333333333333
+        },
+        "current": {
+          "currentRatio": 1.91666666666667,
+          "quickRatio": 1.08333333333333,
+          "cashRatio": 0.333333333333333,
+          "workingCapital": 55000,
+          "grossMargin": 0.4,
+          "operatingMargin": 0.1,
+          "netMargin": 0.056,
+          "roa": 0.130232558139535,
+          "roe": 0.266666666666667,
+          "debtToEquity": 0.666666666666667,
+          "debtToAssets": 0.325581395348837,
+          "liabilitiesToEquity": 1.04761904761905,
+          "interestCoverage": 5,
+          "assetTurnover": 2.32558139534884,
+          "inventoryTurnover": 6,
+          "dio": 60.8333333333333,
+          "receivablesTurnover": 12.5,
+          "dso": 29.2,
+          "payablesTurnover": 10,
+          "dpo": 36.5,
+          "ccc": 53.5333333333333
+        }
+      },
+      "dashboard": [
+        {
+          "key": "currentRatio",
+          "current": 1.91666666666667,
+          "prior": 1.91666666666667,
+          "trend": "flat",
+          "good": 1.5,
+          "watch": 1,
+          "status": "good"
+        },
+        {
+          "key": "quickRatio",
+          "current": 1.08333333333333,
+          "prior": 1.08333333333333,
+          "trend": "flat",
+          "good": 1,
+          "watch": 0.7,
+          "status": "good"
+        },
+        {
+          "key": "grossMargin",
+          "current": 0.4,
+          "prior": 0.4,
+          "trend": "flat",
+          "good": 0.4,
+          "watch": 0.25,
+          "status": "good"
+        },
+        {
+          "key": "netMargin",
+          "current": 0.056,
+          "prior": 0.056,
+          "trend": "flat",
+          "good": 0.1,
+          "watch": 0.05,
+          "status": "watch"
+        },
+        {
+          "key": "roa",
+          "current": 0.130232558139535,
+          "prior": 0.130232558139535,
+          "trend": "flat",
+          "good": 0.05,
+          "watch": 0.02,
+          "status": "good"
+        },
+        {
+          "key": "roe",
+          "current": 0.266666666666667,
+          "prior": 0.266666666666667,
+          "trend": "flat",
+          "good": 0.15,
+          "watch": 0.08,
+          "status": "good"
+        },
+        {
+          "key": "debtToEquity",
+          "current": 0.666666666666667,
+          "prior": 0.666666666666667,
+          "trend": "flat",
+          "good": 1,
+          "watch": 2,
+          "status": "good"
+        },
+        {
+          "key": "interestCoverage",
+          "current": 5,
+          "prior": 5,
+          "trend": "flat",
+          "good": 3,
+          "watch": 1.5,
+          "status": "good"
+        },
+        {
+          "key": "dso",
+          "current": 29.2,
+          "prior": 29.2,
+          "trend": "flat",
+          "good": 30,
+          "watch": 45,
+          "status": "good"
+        },
+        {
+          "key": "ccc",
+          "current": 53.5333333333333,
+          "prior": 53.5333333333333,
+          "trend": "flat",
+          "good": 45,
+          "watch": 75,
+          "status": "watch"
+        }
+      ],
+      "counts": { "good": 8, "watch": 2, "weak": 0 },
+      "investor": {
+        "valuation": {
+          "impliedValue": 20000,
+          "priceToEarnings": 0.714285714285714,
+          "priceToSales": 0.04,
+          "priceToBook": 0.19047619047619,
+          "earningsYield": 1.4,
+          "shareOfProfit": 28000,
+          "paybackYears": 0.714285714285714
+        },
+        "scenario": [
+          {
+            "year": 0,
+            "profit": 28000,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": -20000
+          },
+          {
+            "year": 1,
+            "profit": 29400,
+            "dividends": 7350,
+            "sale": 0,
+            "cashFlow": 7350
+          },
+          {
+            "year": 2,
+            "profit": 30870,
+            "dividends": 7717.5,
+            "sale": 0,
+            "cashFlow": 7717.5
+          },
+          {
+            "year": 3,
+            "profit": 32413.5,
+            "dividends": 8103.375,
+            "sale": 0,
+            "cashFlow": 8103.375
+          },
+          {
+            "year": 4,
+            "profit": 34034.175,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": 0
+          },
+          {
+            "year": 5,
+            "profit": 35735.88375,
+            "dividends": 0,
+            "sale": 0,
+            "cashFlow": 0
+          }
+        ],
+        "results": {
+          "totalBack": 23170.875,
+          "profit": 3170.875,
+          "moneyMultiple": 1.15854375,
+          "irr": 0.0760374250001822,
+          "verdict": "Below target"
+        },
+        "scorecard": [
+          {
+            "key": "salesGrowth",
+            "current": 0,
+            "prior": null,
+            "trend": null,
+            "good": 0.1,
+            "watch": 0,
+            "status": "watch"
+          },
+          {
+            "key": "netProfitGrowth",
+            "current": 0,
+            "prior": null,
+            "trend": null,
+            "good": 0.1,
+            "watch": 0,
+            "status": "watch"
+          },
+          {
+            "key": "operatingMargin",
+            "current": 0.1,
+            "prior": 0.1,
+            "trend": "flat",
+            "good": 0.15,
+            "watch": 0.08,
+            "status": "watch"
+          },
+          {
+            "key": "roe",
+            "current": 0.266666666666667,
+            "prior": 0.266666666666667,
+            "trend": "flat",
+            "good": 0.15,
+            "watch": 0.08,
+            "status": "good"
+          },
+          {
+            "key": "currentRatio",
+            "current": 1.91666666666667,
+            "prior": 1.91666666666667,
+            "trend": "flat",
+            "good": 1.5,
+            "watch": 1,
+            "status": "good"
+          },
+          {
+            "key": "cashCover",
+            "current": 0.533333333333333,
+            "prior": 0.533333333333333,
+            "trend": "flat",
+            "good": 6,
+            "watch": 3,
+            "status": "weak"
+          },
+          {
+            "key": "debtToEquity",
+            "current": 0.666666666666667,
+            "prior": 0.666666666666667,
+            "trend": "flat",
+            "good": 1,
+            "watch": 2,
+            "status": "good"
+          },
+          {
+            "key": "interestCoverage",
+            "current": 5,
+            "prior": 5,
+            "trend": "flat",
+            "good": 3,
+            "watch": 1.5,
+            "status": "good"
+          },
+          {
+            "key": "netDebtToEbit",
+            "current": 1,
+            "prior": 1,
+            "trend": "flat",
+            "good": 2,
+            "watch": 4,
+            "status": "good"
+          }
+        ],
+        "counts": { "good": 5, "watch": 3, "weak": 1 }
+      },
+      "tax": {
+        "prior": {
+          "revenue": 500000,
+          "cogs": 300000,
+          "opex": 150000,
+          "interest": 10000,
+          "otherIncome": 0,
+          "profitBeforeTax": 40000,
+          "taxExpense": 12000,
+          "taxShare": 0.3
+        },
+        "current": {
+          "revenue": 500000,
+          "cogs": 300000,
+          "opex": 150000,
+          "interest": 10000,
+          "otherIncome": 0,
+          "profitBeforeTax": 40000,
+          "taxExpense": 12000,
+          "taxShare": 0.3
+        },
+        "estimatedTax": 0,
+        "stillToSetAside": 0,
+        "monthlySetAside": 0
+      }
+    }
+  },
+  {
+    "name": "totals-blank",
+    "inputs": {
+      "prior": {
+        "revenue": 850000,
+        "cogs": 510000,
+        "opex": 230000,
+        "interest": 18000,
+        "otherIncome": 0,
+        "tax": 27600,
+        "cash": 45000,
+        "receivables": 70000,
+        "inventory": 90000,
+        "otherCurrentAssets": 10000,
+        "fixedAssets": 300000,
+        "otherLongTermAssets": 0,
+        "payables": 55000,
+        "shortTermDebt": 40000,
+        "otherCurrentLiabilities": 15000,
+        "longTermDebt": 120000,
+        "otherLongTermLiabilities": 0,
+        "equity": 285000
+      },
+      "current": {
+        "revenue": 1020000,
+        "cogs": 600000,
+        "opex": 262000,
+        "interest": 22000,
+        "otherIncome": 5000,
+        "tax": 42300,
+        "cash": 60000,
+        "receivables": 95000,
+        "inventory": 110000,
+        "otherCurrentAssets": 12000,
+        "fixedAssets": 340000,
+        "otherLongTermAssets": 20000,
+        "payables": 68000,
+        "shortTermDebt": 45000,
+        "otherCurrentLiabilities": 18000,
+        "longTermDebt": 140000,
+        "otherLongTermLiabilities": 0,
+        "equity": 366000
+      }
+    },
+    "business": {
+      "figures": {
+        "prior": {
+          "revenue": 850000,
+          "cogs": 510000,
+          "opex": 230000,
+          "interest": 18000,
+          "otherIncome": 0,
+          "tax": 27600,
+          "cash": 45000,
+          "receivables": 70000,
+          "inventory": 90000,
+          "otherCurrentAssets": 10000,
+          "fixedAssets": 300000,
+          "otherLongTermAssets": 0,
+          "payables": 55000,
+          "shortTermDebt": 40000,
+          "otherCurrentLiabilities": 15000,
+          "longTermDebt": 120000,
+          "otherLongTermLiabilities": 0,
+          "equity": 285000,
+          "grossProfit": 0,
+          "ebit": 0,
+          "ebt": 0,
+          "netIncome": 0,
+          "totalCurrentAssets": 0,
+          "totalAssets": 0,
+          "totalCurrentLiabilities": 0,
+          "totalLiabilities": 0,
+          "totalLiabilitiesAndEquity": 0
+        },
+        "current": {
+          "revenue": 1020000,
+          "cogs": 600000,
+          "opex": 262000,
+          "interest": 22000,
+          "otherIncome": 5000,
+          "tax": 42300,
+          "cash": 60000,
+          "receivables": 95000,
+          "inventory": 110000,
+          "otherCurrentAssets": 12000,
+          "fixedAssets": 340000,
+          "otherLongTermAssets": 20000,
+          "payables": 68000,
+          "shortTermDebt": 45000,
+          "otherCurrentLiabilities": 18000,
+          "longTermDebt": 140000,
+          "otherLongTermLiabilities": 0,
+          "equity": 366000,
+          "grossProfit": 0,
+          "ebit": 0,
+          "ebt": 0,
+          "netIncome": 0,
+          "totalCurrentAssets": 0,
+          "totalAssets": 0,
+          "totalCurrentLiabilities": 0,
+          "totalLiabilities": 0,
+          "totalLiabilitiesAndEquity": 0
+        }
+      },
+      "balance": { "prior": "OK", "current": "OK" },
+      "ratios": {
+        "prior": {
+          "currentRatio": null,
+          "quickRatio": null,
+          "cashRatio": null,
+          "workingCapital": 0,
+          "grossMargin": 0,
+          "operatingMargin": 0,
+          "netMargin": 0,
+          "roa": null,
+          "roe": 0,
+          "debtToEquity": 0.56140350877193,
+          "debtToAssets": null,
+          "liabilitiesToEquity": 0,
+          "interestCoverage": 0,
+          "assetTurnover": null,
+          "inventoryTurnover": 5.66666666666667,
+          "dio": 64.4117647058824,
+          "receivablesTurnover": 12.1428571428571,
+          "dso": 30.0588235294118,
+          "payablesTurnover": 9.27272727272727,
+          "dpo": 39.3627450980392,
+          "ccc": 55.1078431372549
+        },
+        "current": {
+          "currentRatio": null,
+          "quickRatio": null,
+          "cashRatio": null,
+          "workingCapital": 0,
+          "grossMargin": 0,
+          "operatingMargin": 0,
+          "netMargin": 0,
+          "roa": null,
+          "roe": 0,
+          "debtToEquity": 0.505464480874317,
+          "debtToAssets": null,
+          "liabilitiesToEquity": 0,
+          "interestCoverage": 0,
+          "assetTurnover": null,
+          "inventoryTurnover": 5.45454545454545,
+          "dio": 66.9166666666667,
+          "receivablesTurnover": 10.7368421052632,
+          "dso": 33.9950980392157,
+          "payablesTurnover": 8.82352941176471,
+          "dpo": 41.3666666666667,
+          "ccc": 59.5450980392157
+        }
+      },
+      "dashboard": [
+        {
+          "key": "currentRatio",
+          "current": null,
+          "prior": null,
+          "trend": null,
+          "good": 1.5,
+          "watch": 1,
+          "status": null
+        },
+        {
+          "key": "quickRatio",
+          "current": null,
+          "prior": null,
+          "trend": null,
+          "good": 1,
+          "watch": 0.7,
+          "status": null
+        },
+        {
+          "key": "grossMargin",
+          "current": 0,
+          "prior": 0,
+          "trend": "flat",
+          "good": 0.4,
+          "watch": 0.25,
+          "status": "weak"
+        },
+        {
+          "key": "netMargin",
+          "current": 0,
+          "prior": 0,
+          "trend": "flat",
+          "good": 0.1,
+          "watch": 0.05,
+          "status": "weak"
+        },
+        {
+          "key": "roa",
+          "current": null,
+          "prior": null,
+          "trend": null,
+          "good": 0.05,
+          "watch": 0.02,
+          "status": null
+        },
+        {
+          "key": "roe",
+          "current": 0,
+          "prior": 0,
+          "trend": "flat",
+          "good": 0.15,
+          "watch": 0.08,
+          "status": "weak"
+        },
+        {
+          "key": "debtToEquity",
+          "current": 0.505464480874317,
+          "prior": 0.56140350877193,
+          "trend": "improving",
+          "good": 1,
+          "watch": 2,
+          "status": "good"
+        },
+        {
+          "key": "interestCoverage",
+          "current": 0,
+          "prior": 0,
+          "trend": "flat",
+          "good": 3,
+          "watch": 1.5,
+          "status": "weak"
+        },
+        {
+          "key": "dso",
+          "current": 33.9950980392157,
+          "prior": 30.0588235294118,
+          "trend": "declining",
+          "good": 30,
+          "watch": 45,
+          "status": "watch"
+        },
+        {
+          "key": "ccc",
+          "current": 59.5450980392157,
+          "prior": 55.1078431372549,
+          "trend": "declining",
+          "good": 45,
+          "watch": 75,
+          "status": "watch"
+        }
+      ],
+      "counts": { "good": 1, "watch": 2, "weak": 4 }
+    }
+  }
+]

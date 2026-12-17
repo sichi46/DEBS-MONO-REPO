@@ -4,6 +4,7 @@ import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
   LayoutDashboard,
   Shield,
+  Package,
   FileText,
   CreditCard,
   Settings,
@@ -94,6 +95,7 @@ function DebsMark({ size = 28 }: { size?: number }) {
 const menuItems = [
   { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
   { name: "My policies", path: "/dashboard/policies", icon: Shield },
+  { name: "Products", path: "/dashboard/browse", icon: Package },
   { name: "Claims", path: "/dashboard/claims", icon: FileText },
   { name: "Payments", path: "/dashboard/payments", icon: CreditCard },
 ];

@@ -4,6 +4,7 @@ import {
   Search,
   LayoutDashboard,
   Shield,
+  Package,
   FileText,
   CreditCard,
   X,
@@ -15,6 +16,7 @@ import { usePolicies } from "@/features/policies";
 const pageTitles: Record<string, string> = {
   "/dashboard": "Dashboard",
   "/dashboard/policies": "My policies",
+  "/dashboard/browse": "Products",
   "/dashboard/claims": "Claims",
   "/dashboard/payments": "Payments",
   "/dashboard/settings": "Settings",
@@ -23,6 +25,7 @@ const pageTitles: Record<string, string> = {
 const NAV_SHORTCUTS = [
   { label: "Dashboard", path: "/dashboard", Icon: LayoutDashboard },
   { label: "My policies", path: "/dashboard/policies", Icon: Shield },
+  { label: "Products", path: "/dashboard/browse", Icon: Package },
   { label: "Claims", path: "/dashboard/claims", Icon: FileText },
   { label: "Payments", path: "/dashboard/payments", Icon: CreditCard },
 ];
@@ -82,6 +85,7 @@ export function DashboardHeader() {
     if (pageTitles[location.pathname]) return pageTitles[location.pathname];
     if (location.pathname.startsWith("/dashboard/policies/"))
       return "Policy details";
+    if (location.pathname.startsWith("/dashboard/browse/")) return "Products";
     return "Dashboard";
   };
 
