@@ -19,7 +19,6 @@ import {
   Eye,
   EyeOff,
   Loader2,
-  CheckCircle,
   Mail,
   Lock,
   User,
@@ -94,20 +93,10 @@ function AsidePanel({ quote }: { quote: string }) {
     <div
       className="hidden lg:flex w-[44%] max-w-[560px] shrink-0 flex-col relative overflow-hidden"
       style={{
-        background: "linear-gradient(160deg, #0057B7 0%, #003A7D 70%)",
+        background: "#0B1F3A",
         color: "#fff",
       }}
     >
-      <div className="absolute right-[-50px] top-[-30px] opacity-[.10] pointer-events-none select-none">
-        <Shield strokeWidth={1} className="h-[320px] w-[320px] text-white" />
-      </div>
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, #DB8E2C 28%, transparent), transparent 55%)",
-        }}
-      />
       <div className="relative px-11 pt-10 pb-2">
         <WebsiteLink className="flex items-center gap-2">
           <div className="h-8 w-8 rounded-xl bg-white/20 flex items-center justify-center">
@@ -117,40 +106,15 @@ function AsidePanel({ quote }: { quote: string }) {
         </WebsiteLink>
       </div>
       <div className="relative flex-1 flex flex-col justify-center px-11">
-        <p
-          className="text-[11px] font-bold uppercase tracking-[.12em] mb-3"
-          style={{ color: "#EFB35E" }}
-        >
-          Built in Zambia · Coming soon
-        </p>
         <h2
           className="text-[34px] font-semibold leading-[1.18] mb-3.5"
           style={{ fontFamily: "var(--font-serif)", color: "#fff" }}
         >
-          Secure your future,{" "}
-          <span className="italic" style={{ color: "#EFB35E" }}>
-            simply.
-          </span>
+          Your insurance, in one place.
         </h2>
         <p className="text-[15.5px] leading-relaxed opacity-90 max-w-[380px]">
           {quote}
         </p>
-      </div>
-      <div className="relative px-11 pb-10 flex flex-wrap gap-5">
-        {["Built in Lusaka", "Mobile Money payments", "Launching soon"].map(
-          (t) => (
-            <div
-              key={t}
-              className="flex items-center gap-1.5 text-xs font-semibold opacity-90"
-            >
-              <CheckCircle
-                className="h-3.5 w-3.5 shrink-0"
-                style={{ color: "#7FD3A6" }}
-              />
-              {t}
-            </div>
-          ),
-        )}
       </div>
     </div>
   );
@@ -203,7 +167,7 @@ export function RegisterForm() {
 
   return (
     <div className="flex min-h-screen">
-      <AsidePanel quote="Protect what matters most — your family, your home, your future." />
+      <AsidePanel quote="Create an account to get started with DEBS." />
 
       <div className="flex-1 flex flex-col items-center justify-center px-10 py-12 bg-background">
         <div className="w-full max-w-[400px]">

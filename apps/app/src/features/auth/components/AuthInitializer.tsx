@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useSetRecoilState } from "recoil";
 import { authApi } from "../api";
 import { userAtom, isAuthenticatedAtom } from "../state/atoms";
+import { ApiError } from "@/lib/axios";
 
 /**
  * Runs once on app mount. If an accessToken exists in localStorage,
@@ -23,11 +24,13 @@ export function AuthInitializer() {
           setUser(response.data.user);
         }
       })
-      .catch(() => {
-        // Refresh token flow in axios interceptor will handle expiry.
-        // If that also fails, the interceptor clears tokens and redirects to /login.
-        setIsAuthenticated(false);
-        setUser(null);
+      .catch((err: unknown) => {
+        // Only log the user out when the server says the session is invalid.
+        // A dropped connection or a server hiccup must not sign people out.
+        if (err instanceof ApiError && err.status === 401) {
+          setIsAuthenticated(false);
+          setUser(null);
+        }
       });
   }, []);
 
