@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Debs Insurance",
   description:
-    "Debs Insurance: buy cover, make claims and pay premiums online, built for Zambia.",
+    "DEBS lets Zambian families buy cover, pay premiums with Mobile Money and make claims online. Join the waitlist.",
   openGraph: {
     title: "Debs Insurance",
     description:
-      "Debs Insurance: buy cover, make claims and pay premiums online, built for Zambia.",
+      "DEBS lets Zambian families buy cover, pay premiums with Mobile Money and make claims online. Join the waitlist.",
     url: SITE_URL,
     siteName: "Debs Insurance",
     type: "website",
