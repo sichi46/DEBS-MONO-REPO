@@ -5,6 +5,7 @@ import {
   Menu,
   LayoutDashboard,
   Shield,
+  Package,
   FileText,
   CreditCard,
   Settings,
@@ -39,6 +40,7 @@ import {
 const navigationItems = [
   { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
   { name: "My policies", path: "/dashboard/policies", icon: Shield },
+  { name: "Products", path: "/dashboard/browse", icon: Package },
   { name: "Claims", path: "/dashboard/claims", icon: FileText },
   { name: "Payments", path: "/dashboard/payments", icon: CreditCard },
   { name: "Settings", path: "/dashboard/settings", icon: Settings },
