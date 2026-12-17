@@ -8,10 +8,9 @@ import {
   Wallet,
   TrendingUp,
   FileCheck,
-  FileText,
 } from "lucide-react";
 import { ImageWithFallback } from "./ImageWithFallback";
-import { APP_URL } from "@/lib/site";
+import { APP_URL, WAITLIST_URL } from "@/lib/site";
 
 /* ─── DebsMark SVG logo mark ─── */
 function DebsMark({
@@ -113,145 +112,59 @@ function Reveal({
   );
 }
 
-/* ─── CountUp hook ─── */
-function useCountUp(target: number, started: boolean, duration = 1500): number {
-  const [value, setValue] = useState(0);
-  const rafRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (!started) return;
-    const startTime = performance.now();
-    const tick = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // ease-out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(target * eased);
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else {
-        setValue(target);
-      }
-    };
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    };
-  }, [started, target, duration]);
-
-  return value;
-}
-
-/* ─── Animated stat item ─── */
-const statDefs = [
-  { prefix: "ZMW ", to: 2, suffix: "B+", label: "Claims paid out" },
-  { prefix: "", to: 10000, suffix: "+", label: "Families protected" },
-  { prefix: "", to: 98, suffix: "%", label: "Claims approved" },
-];
-
-function StatItem({
-  def,
-  started,
-}: {
-  def: (typeof statDefs)[number];
-  started: boolean;
-}) {
-  const raw = useCountUp(def.to, started);
-
-  const formatted =
-    def.to >= 1000
-      ? Math.round(raw).toLocaleString()
-      : def.to < 10
-        ? raw.toFixed(1).replace(/\.0$/, "")
-        : Math.round(raw).toString();
-
-  return (
-    <div className="px-4 py-6 sm:py-0">
-      <p
-        className="text-[clamp(32px,8vw,46px)] font-semibold leading-none text-primary"
-        style={{
-          fontFamily: "var(--font-serif)",
-          fontFeatureSettings: '"tnum"',
-        }}
-      >
-        {def.prefix}
-        {formatted}
-        {def.suffix}
-      </p>
-      <p className="text-sm text-muted-foreground mt-2">{def.label}</p>
-    </div>
-  );
-}
-
-const articleGradients = [
-  "linear-gradient(135deg,#3E83DA,#0057B7)",
-  "linear-gradient(135deg,#34B978,#157A45)",
-  "linear-gradient(135deg,#E7A24A,#B26C16)",
-];
-
 const features = [
   {
     icon: Shield,
     accentColor: "#0057B7",
     barColor: "#0057B7",
-    title: "Comprehensive cover",
-    body: "Life, health, auto, home & more — all managed from one place.",
+    title: "Cover that fits your family",
+    body: "Choose the protection you need and see every policy in one place.",
   },
   {
     icon: Wallet,
     accentColor: "#28A745",
     barColor: "#28A745",
-    title: "Easy Mobile Money",
-    body: "Pay premiums in seconds. Smart reminders mean you never miss one.",
+    title: "Pay with Mobile Money",
+    body: "Pay premiums from your phone, with reminders before each one is due.",
   },
   {
     icon: FileCheck,
     accentColor: "#DB8E2C",
     barColor: "#DB8E2C",
-    title: "Guided claims",
-    body: "A step-by-step flow, with most claims settled in just five days.",
+    title: "Claims you can follow",
+    body: "Submit a claim online and track its status from start to payout.",
   },
   {
     icon: TrendingUp,
     accentColor: "#0057B7",
     barColor: "#0057B7",
-    title: "Grow your wealth",
-    body: "Investment-linked plans that build your family's future.",
+    title: "Everything on your phone",
+    body: "Policies, payments and claims, all in one app, no paperwork queues.",
   },
 ];
 
-const articles = [
-  { title: "Understanding Life Insurance in Zambia", date: "Oct 14, 2025" },
-  { title: "Planning for your financial future", date: "Oct 10, 2025" },
-  { title: "How to file an insurance claim", date: "Oct 5, 2025" },
+const howItWorks = [
+  {
+    title: "Choose your cover",
+    body: "Compare plans in plain language and pick what suits your family.",
+  },
+  {
+    title: "Pay with Mobile Money",
+    body: "Set up your premium in a few taps, no branch visit needed.",
+  },
+  {
+    title: "Claim online",
+    body: "Submit a claim from your phone and follow it until it is paid.",
+  },
 ];
 
 export function LandingPage() {
   const [scrolled, setScrolled] = useState(false);
-  const [statsStarted, setStatsStarted] = useState(false);
-  const statsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Start CountUp when stats section scrolls into view
-  useEffect(() => {
-    const el = statsRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setStatsStarted(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
   }, []);
 
   return (
@@ -294,10 +207,10 @@ export function LandingPage() {
 
           {/* Nav links */}
           <nav className="hidden md:flex items-center gap-[30px]">
-            {["Features", "Plans", "About", "Resources"].map((l) => (
+            {["Features", "How it works", "Waitlist"].map((l) => (
               <a
                 key={l}
-                href={`#${l.toLowerCase()}`}
+                href={`#${l.toLowerCase().replace(/ /g, "-")}`}
                 className={`relative text-[14.5px] font-semibold transition-colors py-1 group ${scrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"}`}
               >
                 {l}
@@ -315,7 +228,7 @@ export function LandingPage() {
               Log in
             </a>
             <a
-              href={`${APP_URL}/register`}
+              href="#waitlist"
               className="inline-flex items-center gap-1.5 text-sm font-bold px-3 py-1.5 md:px-4 md:py-2 rounded-lg transition-all"
               style={{ background: "var(--color-brand-accent)", color: "#fff" }}
               onMouseEnter={(e) =>
@@ -326,7 +239,7 @@ export function LandingPage() {
                 (e.currentTarget.style.background = "var(--color-brand-accent)")
               }
             >
-              Sign Up
+              Join the waitlist
             </a>
           </div>
         </div>
@@ -357,7 +270,7 @@ export function LandingPage() {
               className="hero-anim text-[11px] font-bold uppercase tracking-[.14em] mb-4"
               style={{ color: "#EFB35E" }}
             >
-              Zambian. Trusted. Yours.
+              Built in Zambia · Coming soon
             </p>
             <h1
               className="hero-anim hero-anim-delay-1 text-[clamp(40px,5.2vw,60px)] font-semibold leading-[1.04] mb-5"
@@ -369,14 +282,15 @@ export function LandingPage() {
               </span>
             </h1>
             <p className="hero-anim hero-anim-delay-2 text-[17.5px] opacity-90 leading-relaxed max-w-[460px] mb-8">
-              The modern, transparent way for Zambian families to manage
-              insurance and investments — all in one place.
+              A modern, transparent way for Zambian families to buy, pay for and
+              claim on insurance — all from your phone. DEBS is in development;
+              join the waitlist to hear first when we launch.
             </p>
 
             {/* CTAs */}
             <div className="hero-anim hero-anim-delay-3 flex flex-col sm:flex-row gap-3 mb-8">
               <a
-                href={`${APP_URL}/register`}
+                href="#waitlist"
                 className="inline-flex items-center justify-center gap-2 font-bold text-base px-6 py-[15px] rounded-lg transition-all"
                 style={{
                   background: "var(--color-brand-accent)",
@@ -391,10 +305,10 @@ export function LandingPage() {
                     "var(--color-brand-accent)")
                 }
               >
-                Get started — free <ArrowRight className="h-4 w-4" />
+                Join the waitlist <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href={`${APP_URL}/login`}
+                href="#how-it-works"
                 className="inline-flex items-center justify-center font-bold text-base px-6 py-[15px] rounded-lg transition-all"
                 style={{
                   border: "1px solid rgba(255,255,255,.4)",
@@ -408,16 +322,16 @@ export function LandingPage() {
                   e.currentTarget.style.background = "rgba(255,255,255,.08)";
                 }}
               >
-                Log in
+                See how it works
               </a>
             </div>
 
             {/* Trust badges */}
             <div className="hero-anim hero-anim-delay-4 flex flex-wrap gap-5">
               {[
-                "Regulated by PIA",
-                "Bank-level security",
-                "10,000+ families",
+                "Built in Lusaka",
+                "Mobile Money payments",
+                "Launching soon",
               ].map((t) => (
                 <div
                   key={t}
@@ -461,11 +375,9 @@ export function LandingPage() {
                 <Shield className="h-5 w-5 text-success" />
               </div>
               <div>
-                <p className="text-xs font-bold text-foreground">
-                  Policy active
-                </p>
+                <p className="text-xs font-bold text-foreground">Your policy</p>
                 <p className="text-[11px] text-muted-foreground">
-                  Family Health Plan
+                  Active · renews monthly
                 </p>
               </div>
             </div>
@@ -486,21 +398,42 @@ export function LandingPage() {
               </div>
               <div>
                 <p className="text-xs font-bold text-foreground">
-                  Claim paid · 4 days
+                  Claim submitted
                 </p>
-                <p className="text-[11px] text-muted-foreground">ZMW 45,000</p>
+                <p className="text-[11px] text-muted-foreground">
+                  Track every step
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Stats ── */}
-      <section className="border-b border-border bg-card">
-        <div className="max-w-[1180px] mx-auto px-7 py-10" ref={statsRef}>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 text-center divide-y sm:divide-y-0 sm:divide-x divide-border">
-            {statDefs.map((def) => (
-              <StatItem key={def.label} def={def} started={statsStarted} />
+      {/* ── How it works ── */}
+      <section id="how-it-works" className="border-b border-border bg-card">
+        <div className="max-w-[1180px] mx-auto px-7 py-12">
+          <p
+            className="text-center text-[11px] font-bold uppercase tracking-[.14em] mb-8"
+            style={{ color: "var(--color-brand-accent-deep)" }}
+          >
+            How it will work
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-0 text-center sm:divide-x divide-border">
+            {howItWorks.map((step, i) => (
+              <div key={step.title} className="px-6">
+                <p
+                  className="text-[34px] font-semibold text-primary leading-none mb-3"
+                  style={{ fontFamily: "var(--font-serif)" }}
+                >
+                  {i + 1}
+                </p>
+                <p className="font-bold text-[15px] text-foreground mb-1.5">
+                  {step.title}
+                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {step.body}
+                </p>
+              </div>
             ))}
           </div>
         </div>
@@ -514,7 +447,7 @@ export function LandingPage() {
               className="text-[11px] font-bold uppercase tracking-[.14em] mb-3"
               style={{ color: "var(--color-brand-accent-deep)" }}
             >
-              Everything you need
+              What we're building
             </p>
             <h2
               className="text-[clamp(26px,3.4vw,36px)] font-semibold text-foreground"
@@ -564,12 +497,6 @@ export function LandingPage() {
                     <p className="text-[13.5px] text-muted-foreground leading-relaxed">
                       {f.body}
                     </p>
-
-                    {/* Learn more — reveals on hover */}
-                    <div className="flex items-center gap-1.5 mt-4 text-[13px] font-bold text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                      Learn more
-                      <ArrowRight className="lp-readmore-arrow h-3.5 w-3.5" />
-                    </div>
                   </div>
                 </Reveal>
               );
@@ -578,79 +505,8 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ── Knowledge Hub ── */}
-      <section
-        id="resources"
-        className="py-20 border-t border-b border-border"
-        style={{ background: "var(--color-card)" }}
-      >
-        <div className="max-w-[1180px] mx-auto px-7">
-          <Reveal className="text-center mb-10">
-            <p
-              className="text-[11px] font-bold uppercase tracking-[.14em] mb-3"
-              style={{ color: "var(--color-brand-accent-deep)" }}
-            >
-              Knowledge Hub
-            </p>
-            <h2
-              className="text-[clamp(24px,3vw,30px)] font-semibold text-foreground"
-              style={{ fontFamily: "var(--font-serif)" }}
-            >
-              Learn about financial planning
-            </h2>
-          </Reveal>
-
-          <div className="grid md:grid-cols-3 gap-5">
-            {articles.map((a, i) => (
-              <Reveal key={i} delay={i * 100}>
-                <div className="group bg-background border border-border rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg h-full">
-                  {/* Article image area */}
-                  <div
-                    className="overflow-hidden"
-                    style={{ aspectRatio: "16/9" }}
-                  >
-                    <div
-                      className="lp-art-img w-full h-full flex flex-col items-center justify-center gap-2 group-hover:scale-[1.06] transition-transform duration-500"
-                      style={{
-                        background: articleGradients[i],
-                        aspectRatio: "16/9",
-                      }}
-                    >
-                      <FileText
-                        className="h-7 w-7"
-                        style={{ color: "rgba(255,255,255,0.6)" }}
-                      />
-                      <span
-                        className="text-white/60 font-bold uppercase tracking-widest"
-                        style={{ fontSize: 11 }}
-                      >
-                        ARTICLE IMAGE
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-[18px]">
-                    <p className="text-[11.5px] font-semibold text-muted-foreground mb-1.5">
-                      {a.date}
-                    </p>
-                    <p className="text-[15.5px] font-bold text-foreground leading-snug mb-3">
-                      {a.title}
-                    </p>
-                    <div className="flex items-center gap-1.5 text-[13px] font-bold text-primary">
-                      Read more
-                      <ArrowRight className="lp-readmore-arrow h-3.5 w-3.5" />
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section className="py-16 pb-[72px]">
+      {/* ── Waitlist ── */}
+      <section id="waitlist" className="py-16 pb-[72px]">
         <div className="max-w-[1180px] mx-auto px-7">
           <Reveal>
             <div
@@ -678,14 +534,16 @@ export function LandingPage() {
                   className="text-[clamp(28px,3.6vw,38px)] font-semibold mb-4"
                   style={{ fontFamily: "var(--font-serif)" }}
                 >
-                  Ready to take control?
+                  Be the first to know when we launch
                 </h2>
                 <p className="text-[16.5px] opacity-90 mb-8 leading-relaxed">
-                  Join thousands of Zambians who trust Debs Insurance for their
-                  financial security and peace of mind.
+                  DEBS is still being built. Join the waitlist and we will let
+                  you know as soon as you can sign up.
                 </p>
                 <a
-                  href={`${APP_URL}/register`}
+                  href={WAITLIST_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 font-bold text-base px-7 py-[15px] rounded-lg transition-all"
                   style={{
                     background: "var(--color-brand-accent)",
@@ -700,7 +558,7 @@ export function LandingPage() {
                       "var(--color-brand-accent)")
                   }
                 >
-                  Create your free account <ArrowRight className="h-4 w-4" />
+                  Join the waitlist <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
             </div>
@@ -730,41 +588,10 @@ export function LandingPage() {
                 </span>
               </div>
               <p className="text-[13px]" style={{ opacity: 0.66 }}>
-                Securing your future with transparent, modern insurance
-                solutions.
+                Transparent, modern insurance for Zambian families. Currently in
+                development.
               </p>
             </div>
-
-            {/* Links */}
-            {[
-              { title: "Company", links: ["About", "Careers", "Press"] },
-              {
-                title: "Resources",
-                links: ["Help Centre", "Privacy", "Terms"],
-              },
-            ].map((col) => (
-              <div key={col.title}>
-                <h3
-                  className="font-bold text-[14px] mb-3"
-                  style={{ color: "#fff" }}
-                >
-                  {col.title}
-                </h3>
-                <ul className="space-y-2">
-                  {col.links.map((l) => (
-                    <li key={l}>
-                      <a
-                        href="#"
-                        className="text-[13px] hover:opacity-100 transition-opacity"
-                        style={{ opacity: 0.66 }}
-                      >
-                        {l}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
 
             {/* Contact — plain spans, no icons */}
             <div>
@@ -775,15 +602,13 @@ export function LandingPage() {
                 Contact
               </h3>
               <ul className="space-y-2 text-[13px]" style={{ opacity: 0.66 }}>
-                {["+260 123 456", "hello@debs.zm", "Lusaka, Zambia"].map(
-                  (item) => (
-                    <li key={item}>
-                      <span className="hover:opacity-100 hover:translate-x-0.5 transition inline-block">
-                        {item}
-                      </span>
-                    </li>
-                  ),
-                )}
+                {["Lusaka, Zambia"].map((item) => (
+                  <li key={item}>
+                    <span className="hover:opacity-100 hover:translate-x-0.5 transition inline-block">
+                      {item}
+                    </span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -792,7 +617,7 @@ export function LandingPage() {
             className="mt-10 pt-8 border-t text-[13px] text-center"
             style={{ borderColor: "rgba(255,255,255,.1)", opacity: 0.4 }}
           >
-            © 2025 Debs Insurance. All rights reserved.
+            © {new Date().getFullYear()} Debs Insurance. All rights reserved.
           </div>
         </div>
       </footer>

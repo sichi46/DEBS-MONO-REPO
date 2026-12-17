@@ -84,7 +84,7 @@ function AsidePanel() {
           className="text-[11px] font-bold uppercase tracking-[.12em] mb-3"
           style={{ color: "#EFB35E" }}
         >
-          Zambian. Trusted. Yours.
+          Built in Zambia · Coming soon
         </p>
         <h2
           className="text-[34px] font-semibold leading-[1.18] mb-3.5"
@@ -110,7 +110,7 @@ function AsidePanel() {
         </div>
       </div>
       <div className="relative px-11 pb-10 flex flex-wrap gap-5">
-        {["Regulated by PIA", "Bank-level security", "10,000+ families"].map(
+        {["Built in Lusaka", "Mobile Money payments", "Launching soon"].map(
           (t) => (
             <div
               key={t}
