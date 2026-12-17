@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-serif: 'Spectral', Georgia, serif;
+
+  /* ── Light mode — exact match to tokens.css ── */
+  --color-background: #F7F9FC;
+  --color-foreground: #1A202C;
+
+  --color-card: #FFFFFF;
+  --color-card-foreground: #1A202C;
+
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #1A202C;
+
+  --color-primary: #0057B7;
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-600: #00489A;
+  --color-primary-700: #003A7D;
+  --color-primary-tint: #E8F1FA;
+  --color-primary-tint-2: #CFE2F5;
+
+  /* Brand accent — Zambian copper/amber */
+  --color-brand-accent: #DB8E2C;
+  --color-brand-accent-deep: #B26C16;
+  --color-brand-accent-tint: #FBEFDA;
+
+  --color-secondary: #E8F1FA;
+  --color-secondary-foreground: #0057B7;
+
+  /* --border uses the reference "normal" border, not the strong one */
+  --color-muted: #E2E8F0;
+  --color-muted-foreground: #64748B;
+
+  --color-accent: #E8F1FA;
+  --color-accent-foreground: #0057B7;
+
+  --color-destructive: #DC3545;
+  --color-destructive-foreground: #ffffff;
+
+  --color-success: #28A745;
+  --color-success-foreground: #ffffff;
+  --color-success-tint: #E4F5E9;
+
+  --color-warning: #D9892A;
+  --color-warning-foreground: #ffffff;
+  --color-warning-tint: #FBEEDA;
+
+  --color-danger-tint: #FBE6E8;
+  --color-info-tint: #E8F1FA;
+
+  /* Reference --border: #E2E8F0 (normal), --border-strong: #CBD5E0 */
+  --color-border: #E2E8F0;
+  --color-input: #CBD5E0;
+  --color-input-background: #ffffff;
+  --color-ring: #0057B7;
+  --color-switch-background: #CBD5E0;
+
+  /* Sidebar */
+  --color-sidebar: #FFFFFF;
+  --color-sidebar-foreground: #1A202C;
+  --color-sidebar-primary: #0057B7;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: #E8F1FA;
+  --color-sidebar-accent-foreground: #0057B7;
+  --color-sidebar-border: #E2E8F0;
+
+  /* Charts */
+  --color-chart-1: #0057B7;
+  --color-chart-2: #28A745;
+  --color-chart-3: #D9892A;
+  --color-chart-4: #DC3545;
+  --color-chart-5: #64748B;
+
+  /* Radius — V2 scale */
+  --radius-xs: 0.3125rem;   /* 5px */
+  --radius-sm: 0.4375rem;   /* 7px */
+  --radius-md: 0.5625rem;   /* 9px */
+  --radius-lg: 0.75rem;     /* 12px */
+  --radius-xl: 0.875rem;    /* 14px */
+}
+
+/* ── Dark mode — exact match to tokens.css dark values ── */
+.dark {
+  --color-background: #070E1A;
+  --color-foreground: #E9F0FB;
+
+  --color-card: #111E33;
+  --color-card-foreground: #E9F0FB;
+
+  --color-popover: #111E33;
+  --color-popover-foreground: #E9F0FB;
+
+  --color-primary: #4F90F2;
+  --color-primary-foreground: #06182F;
+  --color-primary-600: #6AA1F4;
+  --color-primary-700: #87B4F7;
+  --color-primary-tint: #15294A;
+  --color-primary-tint-2: #1D365C;
+
+  --color-brand-accent: #EFA948;
+  --color-brand-accent-deep: #F2B968;
+  --color-brand-accent-tint: #382915;
+
+  --color-secondary: #15294A;
+  --color-secondary-foreground: #E9F0FB;
+
+  --color-muted: #1D365C;
+  --color-muted-foreground: #9DAEC9;
+
+  --color-accent: #15294A;
+  --color-accent-foreground: #E9F0FB;
+
+  --color-destructive: #F0685C;
+  --color-destructive-foreground: #ffffff;
+
+  --color-success: #3CC07C;
+  --color-success-foreground: #ffffff;
+  --color-success-tint: #15301F;
+
+  --color-warning: #EFA948;
+  --color-warning-foreground: #06182F;
+  --color-warning-tint: #382915;
+
+  --color-border: #233249;
+  --color-input: #31435E;
+  --color-input-background: #111E33;
+  --color-ring: #4F90F2;
+  --color-switch-background: #31435E;
+
+  /* Sidebar - Dark */
+  --color-sidebar: #111E33;
+  --color-sidebar-foreground: #E9F0FB;
+  --color-sidebar-primary: #4F90F2;
+  --color-sidebar-primary-foreground: #06182F;
+  --color-sidebar-accent: #15294A;
+  --color-sidebar-accent-foreground: #E9F0FB;
+  --color-sidebar-border: #233249;
+
+  /* Charts - Dark */
+  --color-chart-1: #4F90F2;
+  --color-chart-2: #3CC07C;
+  --color-chart-3: #EFA948;
+  --color-chart-4: #F0685C;
+  --color-chart-5: #647697;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Entrance animations */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.35s ease both;
+}
+
+/* Claims tracker connector line */
+.tracker-line {
+  height: 2px;
+  flex: 1;
+  background: var(--color-muted);
+  transition: background 0.3s;
+}
+.tracker-line.active {
+  background: var(--color-primary);
+}
+
+/* Landing page floating hero cards */
+@keyframes float-bob {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+.animate-float         { animation: float-bob 5.5s ease-in-out infinite; }
+.animate-float-delayed { animation: float-bob 5.5s ease-in-out 1.4s infinite; }
+
+/* Landing page dot-grid hero pattern — exact spec values */
+.lp-dot-grid {
+  background-image: radial-gradient(rgba(255,255,255,.14) 1px, transparent 1.4px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(78% 75% at 55% 18%, #000, transparent 78%);
+  opacity: .5;
+}
+
+/* Feature card top accent line */
+.lp-feat-line {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+  border-radius: 999px 999px 0 0;
+}
+.group:hover .lp-feat-line { transform: scaleX(1); }
+
+/* Article card image zoom */
+.lp-art-img {
+  transition: transform 0.55s cubic-bezier(.2,.8,.2,1);
+}
+.group:hover .lp-art-img { transform: scale(1.06); }
+
+/* Read more arrow slide */
+.lp-readmore-arrow {
+  transition: transform 0.2s cubic-bezier(.2,.8,.2,1);
+}
+.group:hover .lp-readmore-arrow { transform: translateX(4px); }
+
+/* Animations for accordion and other components */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+@keyframes enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0) scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1)) rotate(var(--tw-enter-rotate, 0));
+  }
+}
+
+@keyframes exit {
+  to {
+    opacity: var(--tw-exit-opacity, 1);
+    transform: translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0) scale3d(var(--tw-exit-scale, 1), var(--tw-exit-scale, 1), var(--tw-exit-scale, 1)) rotate(var(--tw-exit-rotate, 0));
+  }
+}

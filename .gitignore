@@ -11,3 +11,5 @@ server/dist
 public/dist
 
 # apps/Debs Insurance Design System/ (Gitignore removed for access)
+.next
+next-env.d.ts
