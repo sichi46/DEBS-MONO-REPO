@@ -66,7 +66,7 @@ export function PolicyDetailsPage() {
 
   if (isLoading) {
     return (
-      <div className="max-w-5xl">
+      <div className="max-w-6xl">
         {back}
         <LoadingState rows={4} />
       </div>
@@ -76,7 +76,7 @@ export function PolicyDetailsPage() {
   if (error || !policy) {
     const notFound = error instanceof ApiError && error.status === 404;
     return (
-      <div className="max-w-5xl">
+      <div className="max-w-6xl">
         {back}
         {notFound || !error ? (
           <EmptyState
@@ -99,7 +99,7 @@ export function PolicyDetailsPage() {
   const payments = policy.payments ?? [];
 
   return (
-    <div className="max-w-5xl" data-testid="policy-details-page">
+    <div className="max-w-6xl" data-testid="policy-details-page">
       {back}
 
       <div className="rounded-xl bg-navy text-white p-6 mb-6">
