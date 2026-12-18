@@ -26,6 +26,15 @@ export const isAuthenticatedAtom = atom<boolean>({
   default: getInitialAuthState(),
 });
 
+/**
+ * True once we know whether a saved login is still valid.
+ * With no saved token there is nothing to check, so it starts as true.
+ */
+export const authCheckedAtom = atom<boolean>({
+  key: "auth/checked",
+  default: !localStorage.getItem("accessToken"),
+});
+
 export const isLoadingAtom = atom<boolean>({
   key: "auth/isLoading",
   default: false,

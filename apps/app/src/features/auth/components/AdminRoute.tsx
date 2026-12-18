@@ -1,6 +1,7 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useRecoilValue } from "recoil";
-import { isAuthenticatedAtom, userAtom } from "../state/atoms";
+import { authCheckedAtom, isAuthenticatedAtom, userAtom } from "../state/atoms";
+import { AuthLoading } from "./AuthLoading";
 
 /**
  * Protects routes that require the ADMIN role.
@@ -9,14 +10,15 @@ import { isAuthenticatedAtom, userAtom } from "../state/atoms";
 export function AdminRoute() {
   const isAuthenticated = useRecoilValue(isAuthenticatedAtom);
   const user = useRecoilValue(userAtom);
+  const authChecked = useRecoilValue(authCheckedAtom);
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 
-  // While user is still being hydrated (page refresh), wait before deciding
-  if (isAuthenticated && user === null) {
-    return null;
+  // While the saved login is being checked, show a loading screen.
+  if (user === null && !authChecked) {
+    return <AuthLoading />;
   }
 
   if (user?.role !== "ADMIN") {
