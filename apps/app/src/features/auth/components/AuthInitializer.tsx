@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useSetRecoilState } from "recoil";
 import { authApi } from "../api";
-import { userAtom, isAuthenticatedAtom } from "../state/atoms";
+import { userAtom, isAuthenticatedAtom, authCheckedAtom } from "../state/atoms";
 import { ApiError } from "@/lib/axios";
 
 /**
@@ -12,10 +12,14 @@ import { ApiError } from "@/lib/axios";
 export function AuthInitializer() {
   const setUser = useSetRecoilState(userAtom);
   const setIsAuthenticated = useSetRecoilState(isAuthenticatedAtom);
+  const setAuthChecked = useSetRecoilState(authCheckedAtom);
 
   useEffect(() => {
     const token = localStorage.getItem("accessToken");
-    if (!token) return;
+    if (!token) {
+      setAuthChecked(true);
+      return;
+    }
 
     authApi
       .getProfile()
@@ -23,14 +27,18 @@ export function AuthInitializer() {
         if (response.data?.user) {
           setUser(response.data.user);
         }
+        setAuthChecked(true);
       })
       .catch((err: unknown) => {
         // Only log the user out when the server says the session is invalid.
         // A dropped connection or a server hiccup must not sign people out.
         if (err instanceof ApiError && err.status === 401) {
+          localStorage.removeItem("accessToken");
+          localStorage.removeItem("refreshToken");
           setIsAuthenticated(false);
           setUser(null);
         }
+        setAuthChecked(true);
       });
   }, []);
 
